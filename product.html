@@ -84,7 +84,7 @@
           </div>
 
           <div class="product__actions">
-            <button class="btn btn--brand" type="button" id="pOrder">Заказать</button>
+            <button class="btn btn--brand" type="button" id="pOrder" data-order-open>Заказать</button>
             <a class="btn btn--ghost" href="https://t.me/fiapit" target="_blank" rel="noopener">Задать вопрос</a>
           </div>
 
@@ -132,7 +132,7 @@
         <h3>Заказать</h3>
         <div class="buybox__price" id="bbPrice"></div>
         <p class="buybox__note">Доставка по России — СДЭК или Почта России.</p>
-        <button class="btn btn--brand btn--block" type="button" id="bbOrder">Оформить заказ</button>
+        <button class="btn btn--brand btn--block" type="button" id="bbOrder" data-order-open>Оформить заказ</button>
         <a class="btn btn--ghost btn--block" href="https://t.me/fiapit" target="_blank" rel="noopener">Задать вопрос</a>
 
         <div class="buybox__meta">
@@ -197,6 +197,8 @@
           <h4>Контакты</h4>
           <ul>
             <li><a href="https://t.me/fiapit" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://max.ru/u/placeholder_fiapit" target="_blank" rel="noopener">MAX</a></li>
             <li><a href="mailto:hello@fiapit.ru">hello@fiapit.ru</a></li>
             <li><a href="index.html#buy">Как заказать</a></li>
           </ul>
@@ -221,40 +223,20 @@
       <span class="mobile-bar__price" id="mbPrice">—</span>
       <span class="mobile-bar__label" id="mbLabel">за упаковку</span>
     </div>
-    <button class="btn btn--brand" type="button" id="mbOrder">Заказать</button>
+    <button class="btn btn--brand" type="button" id="mbOrder" data-order-open>Заказать</button>
   </div>
 
-  <!-- ================= Order modal ================= -->
-  <div class="modal" id="orderModal" aria-hidden="true">
-    <div class="modal__backdrop" data-close></div>
-    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
-      <button class="modal__close" type="button" data-close aria-label="Закрыть окно заказа">×</button>
-      <h2 id="orderTitle">Оформить заказ</h2>
-      <p class="modal__sub" id="orderSub">Оставьте контакт — поможем выбрать и подтвердим наличие.</p>
-
-      <form class="order-form" id="orderForm">
-        <label>Имя
-          <input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required>
-        </label>
-        <label>Телефон или Telegram
-          <input type="text" name="contact" autocomplete="tel" placeholder="+7 900 000-00-00 или @username" required>
-        </label>
-        <label>Город и комментарий
-          <textarea name="comment" rows="3" placeholder="Город, удобная доставка, вопросы"></textarea>
-        </label>
-        <button class="btn btn--brand btn--block" type="submit">Сформировать заявку</button>
-        <p class="order-form__note">
-          Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">политикой конфиденциальности</a>.
-          Заявка откроется в Telegram — останется нажать «Отправить».
-        </p>
-      </form>
-
-      <div class="order-done" id="orderDone" hidden>
-        <p>Заявка готова. Отправьте её в Telegram — ответим в рабочее время и подтвердим детали.</p>
-        <textarea id="orderText" rows="7" readonly aria-label="Текст заявки"></textarea>
-        <a class="btn btn--brand btn--block" id="orderSend" href="https://t.me/fiapit" target="_blank" rel="noopener">Открыть Telegram</a>
-        <button class="btn btn--ghost btn--block" type="button" id="orderCopy">Скопировать текст</button>
-      </div>
+  <!-- ================= Выбор канала заказа ================= -->
+  <div class="order-picker" id="orderPicker" aria-hidden="true">
+    <div class="order-picker__backdrop" data-picker-close></div>
+    <div class="order-picker__panel" role="dialog" aria-modal="true" aria-labelledby="orderPickerTitle">
+      <button class="order-picker__close" type="button" data-picker-close aria-label="Закрыть выбор способа заказа">×</button>
+      <h2 id="orderPickerTitle">Куда написать?</h2>
+      <p class="order-picker__sub" id="orderPickerSub">
+        Выберите удобный канал — ответим в рабочее время и поможем с заказом.
+      </p>
+      <ul class="order-channels" id="orderPickerChannels"></ul>
+      <p class="order-picker__note">Ссылки откроются в выбранном мессенджере или почтовой программе.</p>
     </div>
   </div>
 

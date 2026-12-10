@@ -49,80 +49,147 @@
     );
   }
 
-  /* ---------- Модальное окно заказа ---------- */
-  var modal = document.getElementById('orderModal');
-  var orderForm = document.getElementById('orderForm');
-  var orderDone = document.getElementById('orderDone');
-  var orderText = document.getElementById('orderText');
-  var orderSend = document.getElementById('orderSend');
-  var orderCopy = document.getElementById('orderCopy');
-  var orderTitle = document.getElementById('orderTitle');
-  var orderSub = document.getElementById('orderSub');
-  var lastFocus = null;
-  var currentProduct = '';
-  var currentSoon = false;
+  /* ---------- Выбор канала заказа ---------- */
+  var picker = document.getElementById('orderPicker');
+  var pickerPanel = picker ? picker.querySelector('.order-picker__panel') : null;
+  var pickerList = document.getElementById('orderPickerChannels');
+  var pickerSub = document.getElementById('orderPickerSub');
+  var pickerLastFocus = null;
 
-  function openOrder(productName, soon) {
-    if (!modal) return;
-    currentProduct = productName || '';
-    currentSoon = !!soon;
-    if (orderTitle) {
-      orderTitle.textContent = currentSoon
-        ? 'Сообщить о запуске'
-        : (currentProduct ? 'Заказать товар' : 'Оформить заказ');
+  var CHANNEL_ICONS = {
+    telegram:
+      '<path d="M21.9 4.3 18.7 19.5c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.6 13.3 2 11.9c-1-.3-1-1 .2-1.5l18.4-7.1c.9-.3 1.6.2 1.3 1Z" fill="currentColor"/>',
+    whatsapp:
+      '<path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.1Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.3 0-.4.1-.5l.4-.4c.1-.2.2-.3.3-.4.1-.2 0-.3 0-.4 0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.8 2.7 4.2 3.7.6.3 1.1.4 1.4.5.6.2 1.1.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3Z" fill="currentColor"/>',
+    max:
+      '<rect x="3" y="3" width="18" height="18" rx="6" stroke="currentColor" stroke-width="1.7"/>' +
+      '<path d="M7.5 15.5v-7l4.5 4 4.5-4v7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+    email:
+      '<rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/>' +
+      '<path d="m3.8 6.8 8.2 6 8.2-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+
+  var CHANNELS = [
+    { key: 'telegram', title: 'Telegram', note: 'Ответим быстрее всего', primary: true },
+    { key: 'whatsapp', title: 'WhatsApp', note: 'Если так удобнее' },
+    { key: 'max', title: 'MAX', note: 'Российский мессенджер' },
+    { key: 'email', title: 'Почта', note: (data.brand && data.brand.email) || 'Написать письмо' }
+  ];
+
+  if (pickerList && data.contacts) {
+    pickerList.innerHTML = CHANNELS.map(function (c) {
+      var href = data.contacts[c.key];
+      if (!href) return '';
+      var attrs = c.key === 'email' ? '' : ' target="_blank" rel="noopener"';
+      return (
+        '<li><a class="order-channel' + (c.primary ? ' order-channel--primary' : '') + '" href="' + esc(href) + '"' + attrs + '>' +
+          '<span class="order-channel__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">' + CHANNEL_ICONS[c.key] + '</svg></span>' +
+          '<span class="order-channel__body">' +
+            '<span class="order-channel__name">' + esc(c.title) + '</span>' +
+            '<span class="order-channel__note">' + esc(c.note) + '</span>' +
+          '</span>' +
+          '<span class="order-channel__arrow" aria-hidden="true">→</span>' +
+        '</a></li>'
+      );
+    }).join('');
+  }
+
+  function placePicker(trigger) {
+    if (!pickerPanel) return;
+    if (window.innerWidth <= 720) {
+      pickerPanel.style.removeProperty('--picker-top');
+      pickerPanel.style.removeProperty('--picker-left');
+      return;
     }
-    if (orderSub) {
-      orderSub.textContent = currentSoon
-        ? currentProduct + ' — товар готовится к запуску. Оставьте контакт, и мы сообщим, когда он появится.'
-        : (currentProduct || 'Оставьте контакт — поможем выбрать и подтвердим наличие.');
+
+    var rect = trigger ? trigger.getBoundingClientRect() : null;
+    if (!rect || !rect.width) {
+      pickerPanel.style.setProperty('--picker-top', '88px');
+      pickerPanel.style.setProperty('--picker-left', (window.innerWidth - 380 - 16) + 'px');
+      return;
     }
-    if (orderForm) {
-      orderForm.reset();
-      orderForm.hidden = false;
+
+    var panelW = pickerPanel.offsetWidth || 380;
+    var panelH = pickerPanel.offsetHeight || 360;
+    var margin = 12;
+    var left = Math.max(margin, Math.min(rect.right - panelW, window.innerWidth - panelW - margin));
+    var top = rect.bottom + 10;
+
+    if (top + panelH > window.innerHeight - margin) {
+      top = rect.top - panelH - 10;
     }
-    if (orderDone) orderDone.hidden = true;
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
+    top = Math.max(margin, Math.min(top, window.innerHeight - panelH - margin));
+
+    pickerPanel.style.setProperty('--picker-top', top + 'px');
+    pickerPanel.style.setProperty('--picker-left', left + 'px');
+  }
+
+  function openPicker(trigger) {
+    if (!picker || !pickerPanel || !pickerList || !pickerList.children.length) return;
+
+    pickerLastFocus = trigger || document.activeElement;
+    var product = trigger ? trigger.getAttribute('data-order-product') : '';
+    if (pickerSub) {
+      pickerSub.textContent = product
+        ? 'Напишите в удобный канал и укажите товар: ' + product + '. Поможем с оформлением.'
+        : 'Выберите удобный канал — ответим в рабочее время и поможем с заказом.';
+    }
+
+    picker.classList.add('is-open');
+    picker.setAttribute('aria-hidden', 'false');
+
     var openNav = document.getElementById('nav');
     var navToggle = document.querySelector('.nav-toggle');
     if (openNav && openNav.classList.contains('is-open')) {
       openNav.classList.remove('is-open');
       if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
     }
-    document.body.style.overflow = 'hidden';
-    lastFocus = document.activeElement;
-    var first = orderForm && orderForm.querySelector('input');
+
+    document.body.classList.add('is-locked');
+    placePicker(trigger);
+
+    var first = pickerList.querySelector('a[href]');
     if (first) first.focus();
   }
 
-  function closeOrder() {
-    if (!modal) return;
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  function closePicker() {
+    if (!picker) return;
+    picker.classList.remove('is-open');
+    picker.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('is-locked');
+    if (pickerLastFocus && pickerLastFocus.focus) pickerLastFocus.focus();
   }
 
   document.addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('[data-order-open]') : null;
-    if (!btn) return;
-    openOrder(
-      btn.getAttribute('data-order-product') || '',
-      btn.getAttribute('data-order-soon') === 'true'
-    );
+    if (!e.target.closest) return;
+
+    var trigger = e.target.closest('[data-order-open]');
+    if (trigger) {
+      e.preventDefault();
+      openPicker(trigger);
+      return;
+    }
+
+    if (e.target.closest('[data-picker-close]')) closePicker();
   });
 
-  if (modal) {
-    modal.addEventListener('click', function (e) {
-      if (e.target.hasAttribute('data-close') || e.target === modal) closeOrder();
+  if (picker) {
+    picker.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.order-channel')) closePicker();
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal.classList.contains('is-open')) closeOrder();
-      if (e.key !== 'Tab' || !modal.classList.contains('is-open')) return;
+      if (!picker.classList.contains('is-open')) return;
+
+      if (e.key === 'Escape') {
+        closePicker();
+        return;
+      }
+      if (e.key !== 'Tab') return;
 
       var focusable = Array.prototype.filter.call(
-        modal.querySelectorAll('button, a[href], input, textarea'),
+        pickerPanel.querySelectorAll('a[href], button'),
         function (el) { return el.offsetParent !== null; }
       );
       if (!focusable.length) return;
@@ -137,49 +204,9 @@
         first.focus();
       }
     });
-  }
 
-  if (orderForm) {
-    orderForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var fd = new FormData(orderForm);
-      var lines = [currentSoon ? 'Запрос о запуске товара с сайта fiapit.ru' : 'Заказ с сайта fiapit.ru'];
-      if (currentProduct) lines.push('Товар: ' + currentProduct);
-      lines.push('Имя: ' + String(fd.get('name') || '').trim());
-      lines.push('Контакт: ' + String(fd.get('contact') || '').trim());
-      var comment = String(fd.get('comment') || '').trim();
-      if (comment) lines.push('Комментарий: ' + comment);
-
-      var text = lines.join('\n');
-      if (orderText) orderText.value = text;
-      if (orderSend) orderSend.href = 'https://t.me/fiapit?text=' + encodeURIComponent(text);
-
-      orderForm.hidden = true;
-      if (orderDone) orderDone.hidden = false;
-      if (orderSub) orderSub.textContent = 'Проверьте текст заявки и отправьте его в Telegram — ответим в рабочее время и подтвердим детали.';
-      if (orderSend) orderSend.focus();
-    });
-  }
-
-  if (orderCopy) {
-    orderCopy.addEventListener('click', function () {
-      if (!orderText) return;
-      orderText.select();
-      var flashCopied = function () {
-        orderCopy.textContent = 'Скопировано';
-        setTimeout(function () { orderCopy.textContent = 'Скопировать текст'; }, 2000);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(orderText.value).then(flashCopied).catch(function () {
-          var ok = false;
-          try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-          orderCopy.textContent = ok ? 'Скопировано' : 'Выделите текст вручную';
-        });
-      } else {
-        var ok = false;
-        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-        orderCopy.textContent = ok ? 'Скопировано' : 'Выделите текст вручную';
-      }
+    window.addEventListener('resize', function () {
+      if (picker.classList.contains('is-open')) placePicker(pickerLastFocus);
     });
   }
 
@@ -229,11 +256,9 @@
   /* ---------- Карточка ---------- */
   function cardHTML(p) {
     var isPhoto = /\.(jpe?g|webp)$/i.test(p.image);
-    var soon = p.status === 'soon';
-    var cls = 'card' + (soon ? ' card--soon' : '');
     var href = 'product.html?id=' + encodeURIComponent(p.id);
     return (
-      '<article class="' + cls + '" data-category="' + esc(p.category) + '">' +
+      '<article class="card" data-category="' + esc(p.category) + '">' +
         '<a class="card__media' + (isPhoto ? ' card__media--photo' : '') + '" href="' + href + '" tabindex="-1" aria-hidden="true">' +
           (p.badge ? '<span class="badge ' + (p.badgeStyle || '') + '">' + esc(p.badge) + '</span>' : '') +
           '<img src="' + esc(p.image) + '" alt="" width="800" height="600" loading="lazy">' +
@@ -244,11 +269,9 @@
           ratingHTML(p, 'card__rating') +
           '<div class="card__foot">' +
             '<span class="card__price">' + priceBlock(p) + '</span>' +
-            '<button class="btn ' + (soon ? 'btn--leaf' : 'btn--brand') + ' btn--sm card__order" type="button" data-order-open' +
+            '<button class="btn btn--brand btn--sm card__order" type="button" data-order-open' +
               ' data-order-product="' + esc(p.name) + '"' +
-              ' data-order-soon="' + String(soon) + '"' +
-              ' aria-label="' + (soon ? 'Сообщить о запуске: ' : 'Заказать: ') + esc(p.name) + '">' +
-              (soon ? 'Сообщить' : 'Заказать') + '</button>' +
+              ' aria-label="Заказать: ' + esc(p.name) + '">Заказать</button>' +
           '</div>' +
         '</div>' +
       '</article>'
@@ -344,10 +367,7 @@
       : 'Цена за упаковку. Доставку рассчитаем при подтверждении заказа.';
 
     var headerOrder = document.querySelector('.header__actions [data-order-open]');
-    if (headerOrder) {
-      headerOrder.setAttribute('data-order-product', p.name);
-      headerOrder.setAttribute('data-order-soon', String(p.status === 'soon'));
-    }
+    if (headerOrder) headerOrder.setAttribute('data-order-product', p.name);
 
     /* галерея */
     var gallery = (p.gallery && p.gallery.length ? p.gallery : [p.image]).map(function (src, i) {
@@ -380,22 +400,16 @@
     });
 
     /* заказ */
-    var orderBtn = $('#pOrder');
-    if (orderBtn) {
-      if (p.status === 'soon') orderBtn.textContent = 'Сообщить о запуске';
-      orderBtn.addEventListener('click', function () { openOrder(p.name, p.status === 'soon'); });
-    }
+    Array.prototype.forEach.call(
+      document.querySelectorAll('#pOrder, #bbOrder, #mbOrder'),
+      function (btn) { btn.setAttribute('data-order-product', p.name); }
+    );
 
     /* мобильная панель заказа */
     var mbPrice = $('#mbPrice');
     var mbLabel = $('#mbLabel');
     if (mbPrice) mbPrice.textContent = p.status === 'soon' ? 'Скоро' : priceText(p.priceFrom);
     if (mbLabel) mbLabel.textContent = p.status === 'soon' ? 'готовится к запуску' : 'за упаковку';
-    var mbOrder = $('#mbOrder');
-    if (mbOrder) {
-      if (p.status === 'soon') mbOrder.textContent = 'Сообщить';
-      mbOrder.addEventListener('click', function () { openOrder(p.name, p.status === 'soon'); });
-    }
 
     /* характеристики */
     $('#pSpecs').innerHTML =
@@ -416,14 +430,7 @@
 
     /* блок заказа */
     $('#bbPrice').textContent = p.status === 'soon' ? 'Скоро' : priceText(p.priceFrom);
-    var bbOrder = $('#bbOrder');
-    if (bbOrder) {
-      if (p.status === 'soon') bbOrder.textContent = 'Сообщить о запуске';
-      bbOrder.addEventListener('click', function () { openOrder(p.name, p.status === 'soon'); });
-    }
-    $('#bbLegal').textContent = p.status === 'soon'
-      ? 'Товар ещё не поступил в продажу. Оставьте заявку — сообщим о запуске.'
-      : 'Перед применением ознакомьтесь с инструкцией. Информация на сайте не является публичной офертой.';
+    $('#bbLegal').textContent = 'Перед применением ознакомьтесь с инструкцией. Информация на сайте не является публичной офертой.';
 
     /* похожие */
     var related = data.products

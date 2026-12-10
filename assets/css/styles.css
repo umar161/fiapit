@@ -1455,42 +1455,106 @@ h3 {
   color: var(--muted);
 }
 
-.order__step {
-  display: grid;
-  grid-template-columns: 28px 1fr;
-  gap: 12px;
-  padding: 16px 0;
-  border-top: 1px solid rgba(20, 21, 15, 0.14);
-}
-
-.order__panel h3 + .order__step {
+.order-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   margin-top: 20px;
+  list-style: none;
 }
 
-.order__step-num {
-  padding-top: 3px;
-  font-size: 12px;
-  color: var(--muted);
+.order-channel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
 }
 
-.order__step h4 {
-  font-size: 16px;
+.order-channel:hover {
+  border-color: var(--leaf);
+  background: #fffbe6;
+  transform: translateY(-1px);
+}
+
+.order-channel:focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 2px;
+}
+
+.order-channel--primary {
+  border-color: var(--brand);
+  background: var(--brand);
+}
+
+.order-channel--primary:hover {
+  border-color: var(--brand-deep);
+  background: var(--brand-soft);
+}
+
+.order-channel__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--leaf);
+}
+
+.order-channel--primary .order-channel__icon {
+  background: rgba(30, 70, 54, 0.13);
+}
+
+.order-channel__icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.order-channel__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.order-channel__name {
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
-.order__step p {
-  margin: 4px 0 0;
-  font-size: 14px;
+.order-channel__note {
+  overflow: hidden;
+  font-size: 12.5px;
   color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.order__panel .btn {
-  margin-top: 20px;
+.order-channel--primary .order-channel__note {
+  color: rgba(20, 21, 15, 0.7);
+}
+
+.order-channel__arrow {
+  flex: none;
+  font-size: 17px;
+  color: var(--muted);
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.order-channel:hover .order-channel__arrow {
+  color: var(--leaf);
+  transform: translateX(3px);
 }
 
 .order__panel-note {
-  margin-top: 10px;
+  margin-top: 14px;
   font-size: 12px;
   color: var(--muted);
 }
@@ -1586,155 +1650,95 @@ h3 {
 }
 
 /* --------------------------------------------------------------------------
-   Модальное окно заказа
+   Выбор канала заказа
    -------------------------------------------------------------------------- */
 
-.modal {
+.order-picker {
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: grid;
-  place-items: center;
-  padding: 16px;
   visibility: hidden;
   opacity: 0;
-  transition: opacity 0.18s ease, visibility 0.18s ease;
+  transition: opacity 0.18s ease;
 }
 
-.modal.is-open {
+.order-picker.is-open {
   visibility: visible;
   opacity: 1;
 }
 
-.modal__backdrop {
+.order-picker__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(20, 21, 15, 0.55);
-  backdrop-filter: blur(3px);
+  background: rgba(20, 21, 15, 0.35);
+  backdrop-filter: blur(2px);
 }
 
-.modal__dialog {
-  position: relative;
-  width: min(100%, 520px);
-  max-height: calc(100vh - 32px);
+.order-picker__panel {
+  position: fixed;
+  top: var(--picker-top, 88px);
+  left: var(--picker-left, calc(100vw - 396px));
+  width: min(380px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
   overflow: auto;
-  padding: clamp(24px, 3.5vw, 36px);
-  border-radius: 24px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--paper);
-  box-shadow: 0 24px 80px rgba(20, 21, 15, 0.25);
-  transform: translateY(10px);
+  box-shadow: 0 18px 60px rgba(20, 21, 15, 0.18);
+  transform: translateY(8px);
   transition: transform 0.18s ease;
 }
 
-.modal.is-open .modal__dialog {
+.order-picker.is-open .order-picker__panel {
   transform: none;
 }
 
-.modal__close {
+.order-picker__close {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 14px;
+  right: 14px;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
   background: var(--paper);
-  font-size: 22px;
+  font-size: 20px;
   line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
-.modal__close:hover {
+.order-picker__close:hover {
   border-color: var(--ink);
-}
-
-.modal h2 {
-  padding-right: 40px;
-  font-size: 28px;
-}
-
-.modal__sub {
-  margin-top: 8px;
-  font-size: 14.5px;
-  color: var(--muted);
-}
-
-.order-form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 20px;
-}
-
-.order-form label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.order-form input,
-.order-form textarea,
-.order-done textarea {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: 12px;
-  background: var(--paper);
-  font-size: 15px;
-  line-height: 1.45;
-}
-
-.order-form input {
-  min-height: 48px;
-}
-
-.order-form textarea {
-  min-height: 88px;
-  resize: vertical;
-}
-
-.order-form input:focus,
-.order-form textarea:focus {
-  outline: none;
-  border-color: var(--ink);
-  box-shadow: 0 0 0 3px rgba(255, 216, 1, 0.35);
-}
-
-.order-form .btn {
-  margin-top: 4px;
-}
-
-.order-form__note {
-  font-size: 12px;
-  line-height: 1.45;
-  color: var(--muted);
-}
-
-.order-form__note a {
-  border-bottom: 1px solid currentColor;
-}
-
-.order-done {
-  margin-top: 20px;
-}
-
-.order-done p {
-  font-size: 14.5px;
-  color: var(--muted);
-}
-
-.order-done textarea {
-  margin: 12px 0;
   background: var(--tint);
-  font-size: 13px;
 }
 
-.order-done .btn + .btn {
+.order-picker__panel h2 {
+  padding-right: 44px;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+
+.order-picker__sub {
   margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.order-picker .order-channels {
+  margin-top: 16px;
+}
+
+.order-picker__note {
+  margin-top: 14px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--muted);
 }
 
 /* --------------------------------------------------------------------------
@@ -2582,17 +2586,46 @@ h3 {
     gap: 6px;
   }
 
-  .modal {
-    padding: 8px;
+  .order-picker {
+    display: flex;
+    align-items: flex-end;
   }
 
-  .modal__dialog {
-    max-height: calc(100vh - 16px);
-    padding: 22px;
+  .order-picker__panel {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-height: calc(100vh - 40px);
+    padding: 24px var(--gutter) calc(22px + env(safe-area-inset-bottom));
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -18px 60px rgba(20, 21, 15, 0.18);
+    transform: translateY(100%);
+    transition: transform 0.24s ease;
   }
 
-  .modal h2 {
-    font-size: 24px;
+  .order-picker__panel::before {
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    border-radius: var(--pill);
+    background: var(--line-strong);
+    content: "";
+    transform: translateX(-50%);
+  }
+
+  .order-picker.is-open .order-picker__panel {
+    transform: none;
+  }
+
+  .order-picker__panel h2 {
+    font-size: 22px;
   }
 
   .product__actions .btn {

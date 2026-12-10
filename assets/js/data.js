@@ -18,6 +18,13 @@ window.FIAPIT = {
     email: 'hello@fiapit.ru',
   },
 
+  contacts: {
+    telegram: 'https://t.me/fiapit',
+    whatsapp: 'https://wa.me/79000000000',
+    max: 'https://max.ru/u/placeholder_fiapit',
+    email: 'mailto:hello@fiapit.ru',
+  },
+
   categories: [
     { id: 'all', label: 'Все' },
     { id: 'svechi', label: 'Свечи ректальные', short: 'Свечи' },
