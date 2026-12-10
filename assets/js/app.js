@@ -244,7 +244,7 @@
           ratingHTML(p, 'card__rating') +
           '<div class="card__foot">' +
             '<span class="card__price">' + priceBlock(p) + '</span>' +
-            '<button class="btn btn--brand btn--sm card__order" type="button" data-order-open' +
+            '<button class="btn ' + (soon ? 'btn--leaf' : 'btn--brand') + ' btn--sm card__order" type="button" data-order-open' +
               ' data-order-product="' + esc(p.name) + '"' +
               ' data-order-soon="' + String(soon) + '"' +
               ' aria-label="' + (soon ? 'Сообщить о запуске: ' : 'Заказать: ') + esc(p.name) + '">' +
@@ -466,5 +466,31 @@
     ld.type = 'application/ld+json';
     ld.textContent = JSON.stringify(ldData);
     document.head.appendChild(ld);
+  }
+
+  /* ---------- Первый экран: свет и лёгкий сдвиг фото ---------- */
+  var hero = document.querySelector('.hero');
+  if (
+    hero &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    var heroFrame = 0;
+    var heroX = 32;
+    var heroY = 38;
+
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      heroX = ((e.clientX - r.left) / r.width) * 100;
+      heroY = ((e.clientY - r.top) / r.height) * 100;
+      if (heroFrame) return;
+      heroFrame = window.requestAnimationFrame(function () {
+        heroFrame = 0;
+        hero.style.setProperty('--hero-x', heroX.toFixed(1) + '%');
+        hero.style.setProperty('--hero-y', heroY.toFixed(1) + '%');
+        hero.style.setProperty('--hero-shift-x', ((heroX - 50) * -0.2).toFixed(1) + 'px');
+        hero.style.setProperty('--hero-shift-y', ((heroY - 50) * -0.08).toFixed(1) + 'px');
+      });
+    });
   }
 })();

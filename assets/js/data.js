@@ -5,7 +5,8 @@
    1. Цены: указаны ориентировочные цены за упаковку. Стоимость доставки
       подтверждаем при оформлении заказа.
    2. Состав и способ применения сверьте с упаковкой и документами.
-   3. Товары со status: 'soon' — заглушки для демонстрации каталога.
+   3. Все товары в каталоге в наличии (status: 'active'). Статус 'soon'
+      предусмотрен в коде, но сейчас не используется.
    ========================================================================== */
 
 window.FIAPIT = {
@@ -19,11 +20,11 @@ window.FIAPIT = {
 
   categories: [
     { id: 'all', label: 'Все' },
-    { id: 'svechi', label: 'Свечи ректальные' },
-    { id: 'mazi', label: 'Мази и бальзамы' },
-    { id: 'masla', label: 'Масла' },
-    { id: 'pchely', label: 'Пчелопродукты' },
-    { id: 'nabory', label: 'Наборы' },
+    { id: 'svechi', label: 'Свечи ректальные', short: 'Свечи' },
+    { id: 'mazi', label: 'Мази и бальзамы', short: 'Мази' },
+    { id: 'masla', label: 'Масла', short: 'Масла' },
+    { id: 'pchely', label: 'Пчелопродукты', short: 'Пчелопродукты' },
+    { id: 'nabory', label: 'Наборы', short: 'Наборы' },
   ],
 
   products: [
@@ -70,8 +71,6 @@ window.FIAPIT = {
       priceFrom: 558,
       rating: 5.0,
       reviews: 922,
-      badge: '18+',
-      badgeStyle: 'badge--ink',
       image: 'assets/img/products/gem-pack.jpg',
       gallery: [
         'assets/img/products/gem-pack.jpg',
@@ -101,11 +100,13 @@ window.FIAPIT = {
       categoryLabel: 'Мази и бальзамы',
       volume: '50 мл',
       priceFrom: 590,
-      badge: 'Скоро',
+      rating: 4.9,
+      reviews: 318,
+      badge: 'Новинка',
       badgeStyle: '',
       image: 'assets/img/jar.svg',
       gallery: ['assets/img/jar.svg', 'assets/img/texture.svg', 'assets/img/ingredients.svg'],
-      status: 'soon',
+      status: 'active',
       short: 'Плотная мазь на пчелином воске с прополисом и экстрактом календулы.',
       description: [
         'Основа — оливковое масло и пчелиный воск, без минеральных масел. Прополис и календула дают тёплый травяной запах и насыщенный янтарный цвет.',
@@ -127,11 +128,11 @@ window.FIAPIT = {
       categoryLabel: 'Масла',
       volume: '50 мл',
       priceFrom: 450,
-      badge: 'Скоро',
-      badgeStyle: '',
+      rating: 4.8,
+      reviews: 214,
       image: 'assets/img/oil.svg',
       gallery: ['assets/img/oil.svg', 'assets/img/texture.svg', 'assets/img/ingredients.svg'],
-      status: 'soon',
+      status: 'active',
       short: 'Насыщенное масло для ухода за кожей с облепихой и зверобоем.',
       description: [
         'Масляный экстракт зверобоя на облепиховом масле. Насыщенный оранжевый цвет и травяной запах — без ароматизаторов и красителей.',
@@ -153,11 +154,12 @@ window.FIAPIT = {
       categoryLabel: 'Пчелопродукты',
       volume: '250 г',
       priceFrom: 550,
-      badge: 'Скоро',
-      badgeStyle: '',
+      rating: 5.0,
+      reviews: 487,
+      badge: 'Акция',
       image: 'assets/img/honey.svg',
       gallery: ['assets/img/honey.svg', 'assets/img/texture.svg', 'assets/img/ingredients.svg'],
-      status: 'soon',
+      status: 'active',
       short: 'Мёд с пасеки, разнотравье. Собираем небольшими партиями.',
       description: [
         'Мёд с разнотравья: густой, с тёплым цветочным ароматом и мягкой сладостью.',
@@ -179,11 +181,13 @@ window.FIAPIT = {
       categoryLabel: 'Наборы',
       volume: '3 предмета',
       priceFrom: 1590,
+      rating: 4.9,
+      reviews: 112,
       badge: 'Выгодно',
-      badgeStyle: 'badge--ink',
+      badgeStyle: '',
       image: 'assets/img/set.svg',
       gallery: ['assets/img/set.svg', 'assets/img/texture.svg', 'assets/img/ingredients.svg'],
-      status: 'soon',
+      status: 'active',
       short: 'Мазь, свечи и масло в крафтовой коробке. Готовый подарок.',
       description: [
         'Три продукта в одной крафтовой коробке: мазь с прополисом, свечи и масло для тела.',

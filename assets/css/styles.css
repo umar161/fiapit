@@ -149,6 +149,21 @@ h3 {
   padding-block: var(--section);
 }
 
+/* Зелёная черта под заголовками разделов */
+.about__text h2::after,
+.comp__title::after,
+.reviews h2::after,
+.faq__aside h2::after,
+.order__text h2::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin-top: 16px;
+  border-radius: 2px;
+  background: var(--leaf);
+}
+
 .lead {
   max-width: 48ch;
   font-size: clamp(1rem, 1.3vw, 1.15rem);
@@ -243,6 +258,27 @@ h3 {
   color: var(--paper);
 }
 
+.btn--leaf {
+  border-color: rgba(30, 70, 54, 0.5);
+  color: var(--leaf);
+}
+
+.btn--leaf:hover {
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: var(--paper);
+}
+
+.btn--on-green {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+.btn--on-green:hover {
+  border-color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.12);
+}
+
 .btn--sm {
   min-height: 42px;
   padding: 0 18px;
@@ -285,6 +321,15 @@ h3 {
   flex: none;
 }
 
+.site-header .logo {
+  color: var(--leaf);
+  transition: color 0.15s ease;
+}
+
+.site-header .logo:hover {
+  color: #16382a;
+}
+
 .logo__mark {
   width: 28px;
   height: 28px;
@@ -313,6 +358,31 @@ h3 {
 
 .nav a:hover {
   color: var(--ink);
+}
+
+@media (min-width: 901px) {
+  .nav a {
+    position: relative;
+  }
+
+  .nav a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -7px;
+    left: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--leaf);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.18s ease;
+  }
+
+  .nav a:hover::after,
+  .nav a:focus-visible::after {
+    transform: scaleX(1);
+  }
 }
 
 .header__actions {
@@ -381,27 +451,99 @@ h3 {
    -------------------------------------------------------------------------- */
 
 .hero {
-  background: linear-gradient(180deg, var(--brand-soft) 0%, var(--brand) 100%);
-  padding-block: clamp(36px, 4.6vw, 64px) clamp(40px, 5vw, 72px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 0 0 28px 28px;
+  background: #16382a;
+  color: #fff;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+  transform: scale(1.04) translate3d(var(--hero-shift-x, 0px), var(--hero-shift-y, 0px), 0);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  filter: saturate(0.92) contrast(1.02) brightness(0.88);
+}
+
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #17392b 0%,
+      rgba(23, 57, 43, 0.95) 22%,
+      rgba(24, 60, 46, 0.8) 42%,
+      rgba(24, 60, 46, 0.38) 64%,
+      rgba(24, 60, 46, 0.08) 86%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(20, 50, 38, 0.42) 0%,
+      transparent 24%,
+      transparent 66%,
+      rgba(20, 50, 38, 0.38) 100%
+    );
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    620px 480px at var(--hero-x, 32%) var(--hero-y, 38%),
+    rgba(255, 216, 1, 0.16),
+    transparent 68%
+  );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.hero :focus-visible {
+  outline-color: var(--brand);
 }
 
 .hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  gap: clamp(28px, 4.4vw, 64px);
-  align-items: center;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: clamp(500px, 41vw, 610px);
+  padding-block: clamp(46px, 5.4vw, 74px);
+}
+
+.hero__content {
+  max-width: 700px;
 }
 
 .hero__content h1 {
-  max-width: 15ch;
+  max-width: 22ch;
+  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
 }
 
 .hero__lead {
   max-width: 44ch;
   margin-top: 20px;
-  font-size: clamp(1rem, 1.3vw, 1.15rem);
-  line-height: 1.5;
-  color: rgba(20, 21, 15, 0.74);
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 18px rgba(15, 40, 30, 0.35);
 }
 
 .hero__rating {
@@ -410,17 +552,18 @@ h3 {
   gap: 8px;
   margin-top: 18px;
   font-size: 14px;
-  color: rgba(20, 21, 15, 0.74);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .hero__rating svg {
   width: 16px;
   height: 16px;
   flex: none;
+  color: var(--brand);
 }
 
 .hero__rating b {
-  color: var(--ink);
+  color: #fff;
   font-weight: 600;
 }
 
@@ -428,50 +571,7 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 26px;
-}
-
-.hero__note {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 22px;
-  font-size: 13px;
-  color: rgba(20, 21, 15, 0.66);
-}
-
-.hero__note svg {
-  width: 17px;
-  height: 17px;
-  flex: none;
-}
-
-.hero__visual {
-  min-width: 0;
-}
-
-.hero__figure {
-  margin: 0;
-}
-
-.hero__frame {
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--paper);
-}
-
-.hero__photo {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.hero__caption {
-  margin-top: 10px;
-  font-size: 12.5px;
-  color: rgba(20, 21, 15, 0.68);
-  text-align: right;
+  margin-top: 28px;
 }
 
 /* --------------------------------------------------------------------------
@@ -633,22 +733,24 @@ h3 {
   flex: none;
   min-height: 40px;
   padding: 0 16px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgba(30, 70, 54, 0.32);
   border-radius: var(--pill);
   background: transparent;
-  color: var(--ink);
+  color: var(--leaf);
   font-size: 14px;
   font-weight: 500;
-  transition: background-color 0.16s ease, border-color 0.16s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
 .filter:hover {
-  border-color: var(--ink);
+  border-color: rgba(30, 70, 54, 0.62);
+  background: rgba(30, 70, 54, 0.06);
 }
 
 .filter[aria-pressed="true"] {
-  background: var(--brand);
-  border-color: var(--brand);
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: #fff;
   font-weight: 600;
 }
 
@@ -725,7 +827,7 @@ h3 {
   left: 12px;
   z-index: 2;
   padding: 6px 10px;
-  border: 1px solid transparent;
+  border: 1px solid rgba(20, 21, 15, 0.1);
   border-radius: var(--pill);
   background: var(--brand);
   color: var(--ink);
@@ -734,9 +836,11 @@ h3 {
   line-height: 1;
 }
 
+/* Возрастная маркировка — нейтральная, чтобы не читалась как промо */
 .badge--ink {
-  background: var(--ink);
-  color: var(--paper);
+  background: #fff;
+  border-color: rgba(20, 21, 15, 0.18);
+  color: var(--ink);
 }
 
 .card__body {
@@ -1415,6 +1519,10 @@ h3 {
   color: var(--muted);
 }
 
+.footer__brand .logo {
+  color: var(--leaf);
+}
+
 .footer__col h4 {
   margin-bottom: 12px;
   font-size: 13px;
@@ -2026,13 +2134,21 @@ h3 {
   }
 }
 
-.hero__content,
-.hero__visual {
+.hero__content {
   animation: rise 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.hero__visual {
-  animation-delay: 0.08s;
+.hero__media {
+  animation: heroFade 1s ease both;
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -2116,12 +2232,48 @@ h3 {
     justify-content: center;
   }
 
-  .hero__content h1 {
+  .hero__grid {
+    min-height: 0;
+    padding-block: 34px 28px;
+  }
+
+  .hero__content {
     max-width: none;
+  }
+
+  .hero__content h1 {
+    max-width: 20ch;
+    font-size: clamp(2.1rem, 6vw, 3rem);
+  }
+
+  .hero__content h1 br {
+    display: none;
   }
 
   .hero__lead {
     max-width: 52ch;
+  }
+
+  .hero__media {
+    position: relative;
+    inset: auto;
+    height: clamp(210px, 60vw, 300px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 20%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 20%);
+  }
+
+  .hero__media img {
+    transform: none;
+    transition: none;
+  }
+
+  .hero__media::after {
+    background: linear-gradient(
+      180deg,
+      rgba(24, 60, 46, 0.55) 0%,
+      rgba(24, 60, 46, 0.06) 38%,
+      transparent 62%
+    );
   }
 
   .facts__inner {
@@ -2270,11 +2422,11 @@ h3 {
   }
 
   .hero {
-    padding-block: 28px 40px;
+    border-radius: 0 0 22px 22px;
   }
 
   .hero__grid {
-    grid-template-columns: 1fr;
+    padding-block: 28px 24px;
   }
 
   h1 {
@@ -2466,8 +2618,16 @@ h3 {
     font-size: 13px;
   }
 
-  .hero__caption {
-    text-align: left;
+  .hero__lead {
+    margin-top: 14px;
+  }
+
+  .hero__rating {
+    margin-top: 14px;
+  }
+
+  .hero__actions {
+    margin-top: 20px;
   }
 
   .facts__item {
