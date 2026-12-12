@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -44,7 +44,7 @@
       </nav>
 
       <div class="header__actions">
-        <button class="btn btn--brand btn--sm" type="button" data-order-open>Заказать</button>
+        <button class="btn btn--leaf-solid btn--sm" type="button" data-order-open>Заказать</button>
         <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню">
           <span></span>
         </button>
@@ -73,7 +73,10 @@
         </div>
 
         <div class="product__info">
-          <span class="product__cat" id="pCat"></span>
+          <div class="product__kicker">
+            <span class="product__cat" id="pCat"></span>
+            <span class="product__age" id="pAge" aria-label="Возрастная маркировка">18+</span>
+          </div>
           <h1 id="pName">Товар</h1>
           <p class="product__short" id="pShort"></p>
           <div id="pRating"></div>
@@ -84,7 +87,7 @@
           </div>
 
           <div class="product__actions">
-            <button class="btn btn--brand" type="button" id="pOrder" data-order-open>Заказать</button>
+            <button class="btn btn--leaf-solid" type="button" id="pOrder" data-order-open>Заказать</button>
             <a class="btn btn--ghost" href="https://t.me/fiapit" target="_blank" rel="noopener">Задать вопрос</a>
           </div>
 
@@ -129,10 +132,10 @@
       <div class="prose" id="pDetails"></div>
 
       <aside class="buybox" aria-label="Заказ">
-        <h3>Заказать</h3>
+        <h2>Заказать</h2>
         <div class="buybox__price" id="bbPrice"></div>
         <p class="buybox__note">Доставка по России — СДЭК или Почта России.</p>
-        <button class="btn btn--brand btn--block" type="button" id="bbOrder" data-order-open>Оформить заказ</button>
+        <button class="btn btn--leaf-solid btn--block" type="button" id="bbOrder" data-order-open>Оформить заказ</button>
         <a class="btn btn--ghost btn--block" href="https://t.me/fiapit" target="_blank" rel="noopener">Задать вопрос</a>
 
         <div class="buybox__meta">
@@ -166,12 +169,13 @@
             <svg class="logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
               <path d="M20 2.8 35.2 11.4v17.2L20 37.2 4.8 28.6V11.4L20 2.8Z" stroke="currentColor" stroke-width="1.8"/>
               <path d="M20 12v16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M20 17.5c0-3 2-4.6 4.6-4.6 0 3-2 4.6-4.6 4.6Z" fill="#1E4636"/>
-              <path d="M20 23c0 3-2 4.6-4.6 4.6 0-3 2-4.6 4.6-4.6Z" fill="#1E4636"/>
+              <path d="M20 17.5c0-3 2-4.6 4.6-4.6 0 3-2 4.6-4.6 4.6Z" fill="currentColor"/>
+              <path d="M20 23c0 3-2 4.6-4.6 4.6 0-3 2-4.6 4.6-4.6Z" fill="currentColor"/>
             </svg>
             <span class="logo__word">ФИАПИТ</span>
           </a>
-          <p>Натуральные средства из трав и пчёл. Ручная работа, небольшие партии, документы на каждый продукт.</p>
+          <p class="footer__status"><span class="footer__dot" aria-hidden="true"></span>На связи в рабочее время</p>
+          <a class="footer__link" href="https://t.me/fiapit" target="_blank" rel="noopener">Написать в Telegram</a>
         </div>
 
         <div class="footer__col">
@@ -180,6 +184,7 @@
             <li><a href="index.html#catalog">Все товары</a></li>
             <li><a href="index.html#catalog">Свечи ректальные</a></li>
             <li><a href="index.html#catalog">Мази и бальзамы</a></li>
+            <li><a href="index.html#catalog">Эликсиры</a></li>
             <li><a href="index.html#catalog">Наборы</a></li>
           </ul>
         </div>
@@ -198,14 +203,11 @@
           <ul>
             <li><a href="https://t.me/fiapit" target="_blank" rel="noopener">Telegram</a></li>
             <li><a href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="https://max.ru/u/placeholder_fiapit" target="_blank" rel="noopener">MAX</a></li>
             <li><a href="mailto:hello@fiapit.ru">hello@fiapit.ru</a></li>
             <li><a href="index.html#buy">Как заказать</a></li>
           </ul>
         </div>
       </div>
-
-      <div class="footer__word" aria-hidden="true">ФИАПИТ</div>
 
       <div class="footer__bottom">
         <span>© <span data-year>2026</span> Фиапит. ИП, ИНН.</span>
@@ -223,7 +225,7 @@
       <span class="mobile-bar__price" id="mbPrice">—</span>
       <span class="mobile-bar__label" id="mbLabel">за упаковку</span>
     </div>
-    <button class="btn btn--brand" type="button" id="mbOrder" data-order-open>Заказать</button>
+    <button class="btn btn--leaf-solid" type="button" id="mbOrder" data-order-open>Заказать</button>
   </div>
 
   <!-- ================= Выбор канала заказа ================= -->

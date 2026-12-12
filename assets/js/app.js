@@ -29,13 +29,14 @@
     return forms[2];
   }
 
-  function priceText(n) {
-    return n ? 'от ' + n.toLocaleString('ru-RU') + ' ₽' : 'по запросу';
+  function money(n) {
+    return n ? n.toLocaleString('ru-RU') + ' ₽' : 'по запросу';
   }
 
   function priceBlock(p) {
     if (p.status === 'soon') return 'по запросу';
-    if (p.priceFrom) return priceText(p.priceFrom);
+    if (p.price) return money(p.price);
+    if (p.priceFrom) return 'от ' + money(p.priceFrom);
     return 'по запросу';
   }
 
@@ -47,6 +48,17 @@
         ' · ' + p.reviews.toLocaleString('ru-RU') + ' ' + plural(p.reviews, ['отзыв', 'отзыва', 'отзывов']) +
       '</span>'
     );
+  }
+
+  function trustHTML(items) {
+    var check =
+      '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
+      '<circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.3"/>' +
+      '<path d="M6.4 10.2l2.4 2.4 4.8-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>';
+    return items.map(function (text) {
+      return '<li>' + check + esc(text) + '</li>';
+    }).join('');
   }
 
   /* ---------- Выбор канала заказа ---------- */
@@ -61,9 +73,6 @@
       '<path d="M21.9 4.3 18.7 19.5c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.6 13.3 2 11.9c-1-.3-1-1 .2-1.5l18.4-7.1c.9-.3 1.6.2 1.3 1Z" fill="currentColor"/>',
     whatsapp:
       '<path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.1Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.3 0-.4.1-.5l.4-.4c.1-.2.2-.3.3-.4.1-.2 0-.3 0-.4 0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.8 2.7 4.2 3.7.6.3 1.1.4 1.4.5.6.2 1.1.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3Z" fill="currentColor"/>',
-    max:
-      '<rect x="3" y="3" width="18" height="18" rx="6" stroke="currentColor" stroke-width="1.7"/>' +
-      '<path d="M7.5 15.5v-7l4.5 4 4.5-4v7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
     email:
       '<rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/>' +
       '<path d="m3.8 6.8 8.2 6 8.2-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -72,7 +81,6 @@
   var CHANNELS = [
     { key: 'telegram', title: 'Telegram', note: 'Ответим быстрее всего', primary: true },
     { key: 'whatsapp', title: 'WhatsApp', note: 'Если так удобнее' },
-    { key: 'max', title: 'MAX', note: 'Российский мессенджер' },
     { key: 'email', title: 'Почта', note: (data.brand && data.brand.email) || 'Написать письмо' }
   ];
 
@@ -264,12 +272,12 @@
           '<img src="' + esc(p.image) + '" alt="" width="800" height="600" loading="lazy">' +
         '</a>' +
         '<div class="card__body">' +
-          '<span class="card__cat">' + esc(p.categoryLabel) + '</span>' +
+          '<span class="card__cat">' + esc(p.categoryLabel) + (p.age ? ' · ' + esc(p.age) : '') + '</span>' +
           '<h3 class="card__title"><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
           ratingHTML(p, 'card__rating') +
           '<div class="card__foot">' +
             '<span class="card__price">' + priceBlock(p) + '</span>' +
-            '<button class="btn btn--brand btn--sm card__order" type="button" data-order-open' +
+            '<button class="btn btn--leaf-solid btn--sm card__order" type="button" data-order-open' +
               ' data-order-product="' + esc(p.name) + '"' +
               ' aria-label="Заказать: ' + esc(p.name) + '">Заказать</button>' +
           '</div>' +
@@ -335,6 +343,35 @@
     });
   }
 
+  /* ---------- Карточка товара на первом экране ---------- */
+  var heroCard = document.querySelector('[data-hero-product]');
+  if (heroCard) {
+    var heroProduct = data.products.filter(function (p) {
+      return p.id === heroCard.getAttribute('data-hero-product');
+    })[0];
+
+    if (heroProduct) {
+      heroCard.innerHTML =
+        '<a class="hero-card__shot" href="product.html?id=' + encodeURIComponent(heroProduct.id) + '" tabindex="-1" aria-hidden="true">' +
+          '<span class="hero-card__badge">' + esc(heroProduct.badge || 'Новинка') + '</span>' +
+          '<img src="' + esc(heroProduct.image) + '" alt="" width="400" height="300" loading="lazy">' +
+        '</a>' +
+        '<div class="hero-card__body">' +
+          '<h2 class="hero-card__name">' +
+            '<a href="product.html?id=' + encodeURIComponent(heroProduct.id) + '">' + esc(heroProduct.name) + '</a>' +
+          '</h2>' +
+          '<p class="hero-card__meta">' + esc(heroProduct.volume) + ' · БАД</p>' +
+          '<div class="hero-card__foot">' +
+            '<span class="hero-card__price">' + esc(priceBlock(heroProduct)) + '</span>' +
+            '<button class="btn btn--leaf-solid btn--sm" type="button" data-order-open' +
+              ' data-order-product="' + esc(heroProduct.name) + '">Заказать</button>' +
+          '</div>' +
+        '</div>';
+
+      heroCard.hidden = false;
+    }
+  }
+
   /* ---------- Страница товара ---------- */
   if (document.body.dataset.page === 'product') {
     var params = new URLSearchParams(window.location.search);
@@ -350,7 +387,8 @@
     var ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', p.short + ' Состав, применение и доставка.');
     var ogImage = document.querySelector('meta[property="og:image"]');
-    if (ogImage && p.image) ogImage.setAttribute('content', new URL(p.image, window.location.href).href);
+    var shareImage = p.shareImage || p.image;
+    if (ogImage && shareImage) ogImage.setAttribute('content', new URL(shareImage, window.location.href).href);
     var ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.setAttribute('content', window.location.href);
 
@@ -359,9 +397,23 @@
     $('#crumbName').textContent = p.name;
     $('#pCat').textContent = p.categoryLabel + (p.subtitle ? ' · ' + p.subtitle : '');
     $('#pName').textContent = p.name;
+
+    var ageValue = p.age || '18+';
+    var pAge = $('#pAge');
+    if (pAge) pAge.textContent = ageValue;
+
+    var trustList = document.querySelector('.trust-list');
+    if (trustList) {
+      trustList.innerHTML = trustHTML(p.trust || [
+        'Ручная фасовка небольшими партиями',
+        'Натуральная основа: какао, воск, травы',
+        'Документы на продукт — по запросу',
+        'Непрозрачная упаковка при отправке'
+      ]);
+    }
     $('#pShort').textContent = p.short;
     $('#pRating').innerHTML = ratingHTML(p, 'product__rating');
-    $('#pPrice').textContent = p.status === 'soon' ? 'Скоро' : priceText(p.priceFrom);
+    $('#pPrice').textContent = p.status === 'soon' ? 'Скоро' : priceBlock(p);
     $('#pPriceNote').textContent = p.status === 'soon'
       ? 'Товар готовится к запуску — оставьте заявку, сообщим о поступлении.'
       : 'Цена за упаковку. Доставку рассчитаем при подтверждении заказа.';
@@ -408,7 +460,7 @@
     /* мобильная панель заказа */
     var mbPrice = $('#mbPrice');
     var mbLabel = $('#mbLabel');
-    if (mbPrice) mbPrice.textContent = p.status === 'soon' ? 'Скоро' : priceText(p.priceFrom);
+    if (mbPrice) mbPrice.textContent = p.status === 'soon' ? 'Скоро' : priceBlock(p);
     if (mbLabel) mbLabel.textContent = p.status === 'soon' ? 'готовится к запуску' : 'за упаковку';
 
     /* характеристики */
@@ -416,6 +468,8 @@
       '<div><dt>В упаковке</dt><dd>' + esc(p.volume) + '</dd></div>' +
       '<div><dt>Срок годности</dt><dd>' + esc(p.shelf) + '</dd></div>' +
       '<div><dt>Хранение</dt><dd>' + esc(p.storage) + '</dd></div>' +
+      (p.nutrition ? '<div><dt>Пищевая ценность</dt><dd>' + esc(p.nutrition) + '</dd></div>' : '') +
+      '<div><dt>Возрастная маркировка</dt><dd>' + esc(ageValue) + '</dd></div>' +
       '<div><dt>Документы</dt><dd>' + esc(p.registration) + '</dd></div>';
 
     /* описание */
@@ -423,13 +477,14 @@
       '<h2>Описание</h2>' +
       p.description.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
       '<h2>Состав</h2><p>' + esc(p.composition) + '</p>' +
+      (p.nutrition ? '<h2>Пищевая ценность</h2><p>' + esc(p.nutrition) + '</p>' : '') +
       '<h2>Показания</h2><p>' + esc(p.indications) + '</p>' +
       '<h2>Способ применения</h2><p>' + esc(p.usage) + '</p>' +
       '<h2>Противопоказания</h2><p>' + esc(p.contraindications) + '</p>' +
       '<h2>Хранение</h2><p>' + esc(p.storage) + ' Срок годности: ' + esc(p.shelf.toLowerCase()) + '.</p>';
 
     /* блок заказа */
-    $('#bbPrice').textContent = p.status === 'soon' ? 'Скоро' : priceText(p.priceFrom);
+    $('#bbPrice').textContent = p.status === 'soon' ? 'Скоро' : priceBlock(p);
     $('#bbLegal').textContent = 'Перед применением ознакомьтесь с инструкцией. Информация на сайте не является публичной офертой.';
 
     /* похожие */
@@ -447,16 +502,17 @@
       '@type': 'Product',
       name: p.name,
       description: p.short,
-      image: (p.gallery && p.gallery.length ? p.gallery : [p.image]).map(function (src) {
+      image: (p.shareImage ? [p.shareImage] : (p.gallery && p.gallery.length ? p.gallery : [p.image])).map(function (src) {
         return new URL(src, window.location.href).href;
       }),
       brand: { '@type': 'Brand', name: 'Фиапит' }
     };
-    if (p.status !== 'soon' && p.priceFrom) {
+    var offerPrice = p.price || p.priceFrom;
+    if (p.status !== 'soon' && offerPrice) {
       ldData.offers = {
         '@type': 'Offer',
         priceCurrency: 'RUB',
-        price: p.priceFrom,
+        price: offerPrice,
         availability: 'https://schema.org/InStock',
         url: window.location.href
       };

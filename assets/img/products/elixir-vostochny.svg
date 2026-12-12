@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="elixirTitle elixirDesc">
+  <title id="elixirTitle">Восточный эликсир Фиапит, 200 мл</title>
+  <desc id="elixirDesc">Кремовая этикетка на тёмно-зелёной стеклянной бутылке. Мёд, прополис, кедровая живица и пыльца сосны.</desc>
+
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="48%" r="52%">
+      <stop offset="0" stop-color="#FBF4E5"/>
+      <stop offset="0.62" stop-color="#F6EDDB"/>
+      <stop offset="1" stop-color="#F6EDDB" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#123126"/>
+      <stop offset="0.18" stop-color="#27563F"/>
+      <stop offset="0.42" stop-color="#1E4636"/>
+      <stop offset="0.7" stop-color="#183B2C"/>
+      <stop offset="0.88" stop-color="#0F2A20"/>
+      <stop offset="1" stop-color="#173B2C"/>
+    </linearGradient>
+
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#16382A"/>
+      <stop offset="0.22" stop-color="#2B5A43"/>
+      <stop offset="0.55" stop-color="#1E4636"/>
+      <stop offset="0.82" stop-color="#133326"/>
+      <stop offset="1" stop-color="#0D251B"/>
+    </linearGradient>
+
+    <linearGradient id="label" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FCF6E9"/>
+      <stop offset="0.55" stop-color="#F8F0DE"/>
+      <stop offset="1" stop-color="#F2E6CF"/>
+    </linearGradient>
+
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9BE83"/>
+      <stop offset="0.5" stop-color="#B89455"/>
+      <stop offset="1" stop-color="#D9BE83"/>
+    </linearGradient>
+
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="blurLg" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+
+    <filter id="blurSm" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#123126" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <!-- мягкий кремовый свет и большая сотовая рамка -->
+  <ellipse cx="600" cy="470" rx="360" ry="390" fill="url(#halo)"/>
+  <path d="M600 118 888 285v334L600 786 312 619V285Z"
+        fill="none" stroke="#B89455" stroke-width="1.4" opacity="0.32"/>
+  <path d="M600 150 862 302v300L600 754 338 602V302Z"
+        fill="none" stroke="#B89455" stroke-width="0.9" opacity="0.2"/>
+
+  <!-- мелкие гексагоны на фоне -->
+  <g fill="none" stroke="#B89455" stroke-width="1.2" opacity="0.26">
+    <path d="M212 340l34 19.6v39.2l-34 19.6-34-19.6v-39.2Z"/>
+    <path d="M246 399.2l34 19.6v39.2l-34 19.6-34-19.6v-39.2Z"/>
+    <path d="M212 458.4l34 19.6v39.2l-34 19.6-34-19.6v-39.2Z"/>
+    <path d="M954 552l34 19.6v39.2l-34 19.6-34-19.6v-39.2Z"/>
+    <path d="M988 611.2l34 19.6v39.2l-34 19.6-34-19.6v-39.2Z"/>
+  </g>
+
+  <!-- тень -->
+  <ellipse cx="600" cy="795" rx="214" ry="30" fill="#123126" opacity="0.22" filter="url(#blurLg)"/>
+
+  <!-- бутылка -->
+  <g filter="url(#softShadow)">
+    <!-- горло -->
+    <path d="M552 202h96v116h-96z" fill="url(#glass)"/>
+    <!-- корпус -->
+    <path d="M552 300c-31 11-54 39-60 82l-20 357c-2 35 22 57 54 57h148c32 0 56-22 54-57l-20-357c-6-43-29-71-60-82Z"
+          fill="url(#glass)"/>
+    <!-- плечо и дно: тонкие переходы -->
+    <path d="M492 382c-1 20 7 27 21 27" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.16"/>
+    <path d="M708 382c1 20-7 27-21 27" fill="none" stroke="#000000" stroke-width="1.2" opacity="0.18"/>
+    <ellipse cx="600" cy="784" rx="119" ry="15" fill="#0C241A" opacity="0.55"/>
+  </g>
+
+  <!-- крышка -->
+  <g>
+    <rect x="529" y="112" width="142" height="98" rx="12" fill="url(#cap)"/>
+    <ellipse cx="600" cy="112" rx="71" ry="12" fill="#2D5C45"/>
+    <ellipse cx="600" cy="112" rx="58" ry="8" fill="#183B2C" opacity="0.7"/>
+    <g stroke="#FFFFFF" stroke-width="1" opacity="0.11">
+      <path d="M548 122v78M566 118v86M584 115v92M602 114v94M620 115v92M638 118v86M656 122v78"/>
+    </g>
+    <path d="M541 128c22-9 48-12 74-9" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.12" filter="url(#blurSm)"/>
+  </g>
+
+  <!-- блики стекла -->
+  <path d="M513 430c-7 79-13 193-10 304" fill="none" stroke="#FFFFFF" stroke-width="24" opacity="0.1" stroke-linecap="round" filter="url(#blurSm)"/>
+  <path d="M522 424c-5 72-9 172-7 278" fill="none" stroke="url(#shine)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M681 447c7 63 12 157 10 241" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.08" stroke-linecap="round" filter="url(#blurSm)"/>
+
+  <!-- этикетка -->
+  <g>
+    <rect x="492" y="410" width="216" height="286" rx="5" fill="url(#label)" stroke="#C8A96B" stroke-width="1.4"/>
+    <rect x="498" y="416" width="204" height="274" rx="2" fill="none" stroke="#C8A96B" stroke-width="0.7" opacity="0.65"/>
+
+    <text x="600" y="440" text-anchor="middle" font-family="Onest, Segoe UI, sans-serif" font-size="12" font-weight="600" letter-spacing="3.6" fill="#1E4636">ФИАПИТ</text>
+
+    <!-- пчела в круге -->
+    <g transform="translate(600 471)">
+      <circle r="24" fill="none" stroke="#1E4636" stroke-width="1.1"/>
+      <ellipse cx="0" cy="2" rx="8.6" ry="10.4" fill="none" stroke="#1E4636" stroke-width="1.2"/>
+      <path d="M-8.6 0h17.2M-8.2 5.5h16.4" stroke="#1E4636" stroke-width="1.2"/>
+      <path d="M-6-8c-4.4-4.8-9.2-5.8-11.2-2.8-2 3 1.2 7.4 7 8.8" fill="none" stroke="#1E4636" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M6-8c4.4-4.8 9.2-5.8 11.2-2.8 2 3-1.2 7.4-7 8.8" fill="none" stroke="#1E4636" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M-2-11l-2-5M2-11l2-5" stroke="#1E4636" stroke-width="1.1" stroke-linecap="round"/>
+    </g>
+
+    <text x="600" y="528" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" letter-spacing="1.1" fill="#1E4636">ВОСТОЧНЫЙ</text>
+    <text x="600" y="560" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-style="italic" letter-spacing="0.8" fill="#1E4636">эликсир</text>
+
+    <path d="M548 577h104" stroke="#C8A96B" stroke-width="0.9"/>
+
+    <text x="600" y="598" text-anchor="middle" font-family="Onest, Segoe UI, sans-serif" font-size="9.6" letter-spacing="0.55" fill="#1E4636">МЁД · ПРОПОЛИС</text>
+    <text x="600" y="613" text-anchor="middle" font-family="Onest, Segoe UI, sans-serif" font-size="9.6" letter-spacing="0.55" fill="#1E4636">КЕДРОВАЯ ЖИВИЦА</text>
+    <text x="600" y="628" text-anchor="middle" font-family="Onest, Segoe UI, sans-serif" font-size="9.6" letter-spacing="0.55" fill="#1E4636">ПЫЛЬЦА СОСНЫ</text>
+
+    <path d="M548 645h104" stroke="#C8A96B" stroke-width="0.7" opacity="0.8"/>
+
+    <text x="600" y="662" text-anchor="middle" font-family="Onest, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#1E4636">200 мл / 220 г</text>
+    <text x="600" y="680" text-anchor="middle" font-family="Onest, Segoe UI, sans-serif" font-size="7.8" font-weight="600" letter-spacing="0.5" fill="#1E4636">ОБЩЕУКРЕПЛЯЮЩЕЕ СРЕДСТВО</text>
+    <text x="600" y="693" text-anchor="middle" font-family="Onest, Segoe UI, sans-serif" font-size="6.8" font-weight="600" letter-spacing="1.2" fill="#1E4636">БАД</text>
+  </g>
+
+  <!-- печать партии -->
+  <g transform="translate(838 312) rotate(8)">
+    <circle r="46" fill="#F8F0DE" stroke="#B89455" stroke-width="1.2" opacity="0.96"/>
+    <circle r="38" fill="none" stroke="#B89455" stroke-width="0.7" opacity="0.7"/>
+    <text y="-7" text-anchor="middle" font-family="Onest, Segoe UI, sans-serif" font-size="7" letter-spacing="1.4" fill="#1E4636">ПАРТИЯ</text>
+    <text y="9" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="19" letter-spacing="0.6" fill="#1E4636">01</text>
+    <text y="24" text-anchor="middle" font-family="Onest, Segoe UI, sans-serif" font-size="6.4" letter-spacing="1" fill="#1E4636">РУЧНАЯ ФАСОВКА</text>
+  </g>
+
+  <!-- капля мёда на горлышке -->
+  <path d="M664 316c9 17 16 23 16 32a16 16 0 0 1-32 0c0-9 7-15 16-32Z" fill="#D9A62E" opacity="0.85"/>
+  <path d="M659 330c3 7 7 10 7 15" fill="none" stroke="#F8E3A8" stroke-width="2" opacity="0.6" stroke-linecap="round"/>
+</svg>

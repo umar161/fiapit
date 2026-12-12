@@ -1,16 +1,16 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Фиапит — натуральные средства из природных продуктов</title>
-  <meta name="description" content="Фиапит — свечи, мази, масла и пчелопродукты на масле какао, воске и травах. Небольшие партии, документы, доставка по России.">
+  <meta name="description" content="Фиапит — свечи, мази, масла, пчелопродукты и медовые эликсиры на масле какао, воске и травах. Небольшие партии, документы, доставка по России.">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Фиапит — натуральные средства из природных продуктов">
-  <meta property="og:description" content="Свечи, мази, масла и пчелопродукты на масле какао, воске и травах. Небольшие партии, документы, доставка по России.">
+  <meta property="og:description" content="Свечи, мази, масла, пчелопродукты и медовые эликсиры на масле какао, воске и травах. Небольшие партии, документы, доставка по России.">
   <meta property="og:image" content="https://fiapit.ru/assets/img/products/men-wide.jpg">
   <meta property="og:url" content="https://fiapit.ru/">
   <meta property="og:locale" content="ru_RU">
@@ -45,7 +45,7 @@
       </nav>
 
       <div class="header__actions">
-        <button class="btn btn--brand btn--sm" type="button" data-order-open>Заказать</button>
+        <button class="btn btn--leaf-solid btn--sm" type="button" data-order-open>Заказать</button>
         <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню">
           <span></span>
         </button>
@@ -57,29 +57,41 @@
 
     <!-- ================= Первый экран ================= -->
     <section class="hero">
-      <div class="container hero__grid">
-        <div class="hero__content">
-          <h1>Натуральные средства<br> из природных продуктов</h1>
-          <p class="hero__lead">
-            Свечи, мази, масла и пчелопродукты на масле какао, воске и травах.
-            Небольшие партии, своя мастерская, честный состав.
-          </p>
-          <p class="hero__rating">
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M10 2.4l2.34 4.9 5.26.72-3.86 3.62.96 5.16L10 14.2l-4.7 2.6.96-5.16L2.4 8.02l5.26-.72L10 2.4Z" fill="currentColor"/>
-            </svg>
-            <span><b>4,9</b> из 5. 3 481 отзыв покупателей.</span>
-          </p>
-          <div class="hero__actions">
-            <a class="btn btn--brand" href="#catalog">Смотреть каталог</a>
-            <a class="btn btn--on-green" href="#buy">Как заказать</a>
+      <div class="hero__card">
+        <div class="hero__media" aria-hidden="true">
+          <img src="assets/img/hero-bee.jpg"
+               srcset="assets/img/hero-bee-1200.jpg 1100w, assets/img/hero-bee.jpg 2200w"
+               sizes="(max-width: 900px) 100vw, 1400px"
+               alt="" width="2200" height="1467" fetchpriority="high">
+        </div>
+
+        <div class="container hero__grid">
+          <div class="hero__content">
+            <p class="hero__eyebrow">Новая линейка · Медовые эликсиры</p>
+            <h1>Натуральные средства<br> из природных продуктов</h1>
+            <p class="hero__lead">
+              Свечи, мази, масла, пчелопродукты и медовые эликсиры на масле какао, воске и травах.
+              Небольшие партии, своя мастерская, честный состав.
+            </p>
+            <p class="hero__rating">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 2.4l2.34 4.9 5.26.72-3.86 3.62.96 5.16L10 14.2l-4.7 2.6.96-5.16L2.4 8.02l5.26-.72L10 2.4Z" fill="currentColor"/>
+              </svg>
+              <span><b>4,9</b> из 5. 3 481 отзыв покупателей.</span>
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--paper" href="#catalog">Смотреть каталог</a>
+              <a class="hero__link" href="#buy">
+                Как заказать
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4 10h11M11 5.2 15.8 10 11 14.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="hero__media" aria-hidden="true">
-        <!-- Временное атмосферное фото (Pexels, свободная лицензия). Заменить на общий кадр линейки. -->
-        <img src="assets/img/hero-atmosphere.jpg" alt="" width="2000" height="1333" fetchpriority="high">
+        <aside class="hero-card" data-hero-product="elixir-vostochny" aria-label="Новинка каталога"></aside>
       </div>
     </section>
 
@@ -87,7 +99,7 @@
     <section class="facts" aria-label="Коротко о продукте">
       <div class="container facts__inner">
         <div class="facts__item">Своя мастерская</div>
-        <div class="facts__item">Масло какао, воск и травы</div>
+        <div class="facts__item">Масло какао, мёд, воск и травы</div>
         <div class="facts__item">Документы на товар</div>
         <div class="facts__item">Доставка по России</div>
       </div>
@@ -98,7 +110,7 @@
       <div class="container">
         <div class="catalog__head">
           <h2>Каталог</h2>
-          <span class="catalog__count" id="catalogCount">6 товаров</span>
+          <span class="catalog__count" id="catalogCount">7 товаров</span>
         </div>
 
         <div class="cats" aria-label="Категории товаров">
@@ -153,6 +165,21 @@
             </span>
             <span class="cat-tile__body">
               <span class="cat-tile__name">Пчелопродукты</span>
+              <span class="cat-tile__meta">
+                1 товар
+                <span class="cat-tile__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </span>
+            </span>
+          </a>
+
+          <a class="cat-tile" href="#catalog" data-cat-jump="elixirs">
+            <span class="cat-tile__media cat-tile__media--svg">
+              <img src="assets/img/products/elixir-vostochny.svg" alt="" width="800" height="600" loading="lazy">
+            </span>
+            <span class="cat-tile__body">
+              <span class="cat-tile__name">Эликсиры</span>
               <span class="cat-tile__meta">
                 1 товар
                 <span class="cat-tile__arrow" aria-hidden="true">
@@ -255,7 +282,7 @@
               <span class="step__num">01</span>
               <h3>Сырьё</h3>
             </div>
-            <p>Травы и масла закупаем у проверенных поставщиков, прополис и воск — с пасеки.</p>
+            <p>Травы, масла, мёд и пчелопродукты — у проверенных поставщиков и с пасеки.</p>
           </div>
           <div class="step">
             <span class="step__icon" aria-hidden="true">
@@ -267,9 +294,9 @@
             </span>
             <div class="step__meta">
               <span class="step__num">02</span>
-              <h3>Варка</h3>
+              <h3>Приготовление</h3>
             </div>
-            <p>Плавим масло какао и воск на водяной бане, вводим экстракты при низкой температуре.</p>
+            <p>Настаиваем травы на маслах, готовим основы на водяной бане при низкой температуре.</p>
           </div>
           <div class="step">
             <span class="step__icon" aria-hidden="true">
@@ -283,7 +310,7 @@
               <span class="step__num">03</span>
               <h3>Ручная фасовка</h3>
             </div>
-            <p>Разливаем по формам и банкам вручную, каждую партию помечаем номером.</p>
+            <p>Разливаем по банкам, флаконам и формам вручную, каждую партию помечаем номером.</p>
           </div>
           <div class="step">
             <span class="step__icon" aria-hidden="true">
@@ -311,23 +338,43 @@
         <div class="comp__grid">
           <div class="comp__inside">
             <div class="comp__head">
-              <span class="comp__count" aria-hidden="true">8</span>
+              <span class="comp__count" aria-hidden="true">3</span>
               <div>
-                <span class="comp__label">компонентов</span>
+                <span class="comp__label">природные основы</span>
                 <h3>Что внутри</h3>
               </div>
             </div>
-            <ul class="comp__chips">
-              <li>Масло какао</li>
-              <li>Пчелиный прополис</li>
-              <li>Кыст хинди</li>
-              <li>Чёрный тмин</li>
-              <li>Облепиха</li>
-              <li>Календула</li>
-              <li>Ромашка</li>
-              <li>Кедровая живица</li>
-            </ul>
-            <p class="comp__note">Полный состав и срок годности указаны на упаковке каждой партии.</p>
+
+            <div class="comp__groups">
+              <div class="comp__group">
+                <span class="comp__group-name">Травы</span>
+                <ul class="comp__chips">
+                  <li>Календула</li>
+                  <li>Ромашка</li>
+                  <li>Кыст хинди</li>
+                </ul>
+              </div>
+              <div class="comp__group">
+                <span class="comp__group-name">Масла</span>
+                <ul class="comp__chips">
+                  <li>Какао</li>
+                  <li>Облепиха</li>
+                  <li>Чёрный тмин</li>
+                  <li>Амарант</li>
+                </ul>
+              </div>
+              <div class="comp__group">
+                <span class="comp__group-name">Пчёлы и смолы</span>
+                <ul class="comp__chips">
+                  <li>Воск</li>
+                  <li>Прополис</li>
+                  <li>Мёд</li>
+                  <li>Кедровая живица</li>
+                </ul>
+              </div>
+            </div>
+
+            <p class="comp__note">В каждом продукте — своё сочетание. Полный состав и срок годности указаны на упаковке.</p>
           </div>
           <div class="comp__no">
             <div class="comp__head comp__head--no">
@@ -410,7 +457,7 @@
         <div class="faq">
           <details>
             <summary>Как заказать?</summary>
-            <p>Выберите товар в каталоге и нажмите «Заказать» — откроется выбор канала: Telegram, WhatsApp, MAX или почта. Напишите нам, и менеджер подтвердит наличие, стоимость доставки и способ оплаты.</p>
+            <p>Выберите товар в каталоге и нажмите «Заказать» — откроется выбор канала: Telegram, WhatsApp или почта. Напишите нам, и менеджер подтвердит наличие, стоимость доставки и способ оплаты.</p>
           </details>
           <details>
             <summary>Есть ли доставка?</summary>
@@ -487,21 +534,6 @@
               </a>
             </li>
             <li>
-              <a class="order-channel" href="https://max.ru/u/placeholder_fiapit" target="_blank" rel="noopener">
-                <span class="order-channel__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <rect x="3" y="3" width="18" height="18" rx="6" stroke="currentColor" stroke-width="1.7"/>
-                    <path d="M7.5 15.5v-7l4.5 4 4.5-4v7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-                <span class="order-channel__body">
-                  <span class="order-channel__name">MAX</span>
-                  <span class="order-channel__note">Российский мессенджер</span>
-                </span>
-                <span class="order-channel__arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
               <a class="order-channel" href="mailto:hello@fiapit.ru">
                 <span class="order-channel__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none">
@@ -533,21 +565,23 @@
             <svg class="logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
               <path d="M20 2.8 35.2 11.4v17.2L20 37.2 4.8 28.6V11.4L20 2.8Z" stroke="currentColor" stroke-width="1.8"/>
               <path d="M20 12v16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M20 17.5c0-3 2-4.6 4.6-4.6 0 3-2 4.6-4.6 4.6Z" fill="#1E4636"/>
-              <path d="M20 23c0 3-2 4.6-4.6 4.6 0-3 2-4.6 4.6-4.6Z" fill="#1E4636"/>
+              <path d="M20 17.5c0-3 2-4.6 4.6-4.6 0 3-2 4.6-4.6 4.6Z" fill="currentColor"/>
+              <path d="M20 23c0 3-2 4.6-4.6 4.6 0-3 2-4.6 4.6-4.6Z" fill="currentColor"/>
             </svg>
             <span class="logo__word">ФИАПИТ</span>
           </a>
-          <p>Натуральные средства из трав и пчёл. Ручная работа, небольшие партии, документы на каждый продукт.</p>
+          <p class="footer__status"><span class="footer__dot" aria-hidden="true"></span>На связи в рабочее время</p>
+          <a class="footer__link" href="https://t.me/fiapit" target="_blank" rel="noopener">Написать в Telegram</a>
         </div>
 
         <div class="footer__col">
           <h4>Каталог</h4>
           <ul>
-            <li><a href="#catalog">Все товары</a></li>
-            <li><a href="#catalog">Свечи ректальные</a></li>
-            <li><a href="#catalog">Мази и бальзамы</a></li>
-            <li><a href="#catalog">Наборы</a></li>
+            <li><a href="#catalog" data-cat-jump="all">Все товары</a></li>
+            <li><a href="#catalog" data-cat-jump="svechi">Свечи ректальные</a></li>
+            <li><a href="#catalog" data-cat-jump="mazi">Мази и бальзамы</a></li>
+            <li><a href="#catalog" data-cat-jump="elixirs">Эликсиры</a></li>
+            <li><a href="#catalog" data-cat-jump="nabory">Наборы</a></li>
           </ul>
         </div>
 
@@ -565,14 +599,11 @@
           <ul>
             <li><a href="https://t.me/fiapit" target="_blank" rel="noopener">Telegram</a></li>
             <li><a href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="https://max.ru/u/placeholder_fiapit" target="_blank" rel="noopener">MAX</a></li>
             <li><a href="mailto:hello@fiapit.ru">hello@fiapit.ru</a></li>
             <li><a href="#buy">Как заказать</a></li>
           </ul>
         </div>
       </div>
-
-      <div class="footer__word" aria-hidden="true">ФИАПИТ</div>
 
       <div class="footer__bottom">
         <span>© <span data-year>2026</span> Фиапит. ИП, ИНН.</span>

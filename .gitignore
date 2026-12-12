@@ -1,0 +1,8 @@
+# Локальные инструменты и настройки редактора
+.opencode/
+.impeccable/
+
+# Системный мусор
+Thumbs.db
+desktop.ini
+.DS_Store
