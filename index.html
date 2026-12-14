@@ -17,7 +17,7 @@
 
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/atelier.css">
+  <link rel="stylesheet" href="assets/css/atelier.css?v=meadow2">
 <link rel="canonical" href="https://umar161.github.io/fiapit/">
 </head>
 <body id="top" data-page="home">
@@ -60,7 +60,7 @@
     <!-- ================= Первый экран ================= -->
     <section class="meadow" id="home" aria-label="Мастерская Фиапит">
   <picture class="herbs">
-    <source media="(max-width: 720px)" srcset="assets/img/fiapit-herbs-mobile.webp" width="1086" height="1448">
+    <source media="(max-width: 720px) and (orientation: portrait)" srcset="assets/img/fiapit-herbs-mobile.webp" width="1086" height="1448">
     <img class="meadow-photo" src="assets/img/fiapit-herbs.webp" width="1726" height="911" alt="" fetchpriority="high">
   </picture>
   <div class="container meadow-inner">
@@ -71,6 +71,9 @@
         <p>Свечи, мази и эликсиры делаем вручную небольшими партиями.</p>
       </div>
     </div>
+    <a class="meadow-scroll" href="#catalog" aria-label="Прокрутить к каталогу">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
+    </a>
     <div class="nectars" role="group" aria-label="Подобрать по составу">
       <a class="nectar resin" href="#composition" data-find="Прополис"><span>Прополис</span><small>В составе свечей, мази и эликсира</small></a>
       <a class="nectar wax" href="#composition" data-find="Воск"><span>Воск</span><small>Основа мази с прополисом и календулой</small></a>
