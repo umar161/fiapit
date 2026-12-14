@@ -211,7 +211,7 @@
     nav.classList.remove('is-open');
     toggle.setAttribute('aria-expanded','false');
     toggle.setAttribute('aria-label','Открыть меню');
-    document.body.style.overflow = '';
+    document.documentElement.classList.remove('menu-open');
     document.querySelectorAll('[data-menu-inert]').forEach(el=>{
       el.inert=false;
       el.removeAttribute('data-menu-inert');
@@ -224,8 +224,8 @@
       nav.scrollTop=0;
       toggle.setAttribute('aria-expanded','true');
       toggle.setAttribute('aria-label','Закрыть меню');
-      document.body.style.overflow='hidden';
-      document.querySelectorAll('main,footer,.mobile-bar').forEach(el=>{
+      document.documentElement.classList.add('menu-open');
+      document.querySelectorAll('main,footer,.mobile-bar,#buy').forEach(el=>{
         if(!el.inert){el.inert=true;el.dataset.menuInert='';}
       });
       nav.querySelector('a').focus({preventScroll:true});
@@ -239,7 +239,7 @@
         toggle.focus();
       }
     });
-    window.addEventListener('resize',()=>{if(innerWidth>900)closeMenu()});
+    window.addEventListener('resize',()=>{if(!matchMedia('(max-width: 900px)').matches)closeMenu()});
     window.addEventListener('pageshow',closeMenu);
   }
 
