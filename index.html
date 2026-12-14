@@ -1,26 +1,26 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Фиапит — натуральные средства из природных продуктов</title>
-  <meta name="description" content="Фиапит — свечи, мази, масла, пчелопродукты и медовые эликсиры на масле какао, воске и травах. Небольшие партии, документы, доставка по России.">
+  <title>Фиапит — натуральные свечи, мази и мёд с доставкой по России</title>
+  <meta name="description" content="Фиапит — свечи, мази, мёд и эликсиры. Небольшие партии, документы, доставка по России.">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Фиапит — натуральные средства из природных продуктов">
-  <meta property="og:description" content="Свечи, мази, масла, пчелопродукты и медовые эликсиры на масле какао, воске и травах. Небольшие партии, документы, доставка по России.">
-  <meta property="og:image" content="https://fiapit.ru/assets/img/products/men-wide.jpg">
-  <meta property="og:url" content="https://fiapit.ru/">
+  <meta property="og:title" content="Фиапит — натуральные свечи, мази и мёд с доставкой по России">
+  <meta property="og:description" content="Свечи, мази, мёд и эликсиры. Небольшие партии, документы, доставка по России.">
+  <meta property="og:image" content="https://umar161.github.io/fiapit/assets/img/fiapit-herbs.webp">
+  <meta property="og:url" content="https://umar161.github.io/fiapit/">
   <meta property="og:locale" content="ru_RU">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/atelier.css">
+<link rel="canonical" href="https://umar161.github.io/fiapit/">
 </head>
-<body data-page="home">
+<body id="top" data-page="home">
 
   <a class="skip-link" href="#main">Перейти к содержимому</a>
 
@@ -30,22 +30,24 @@
         <svg class="logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <path d="M20 2.8 35.2 11.4v17.2L20 37.2 4.8 28.6V11.4L20 2.8Z" stroke="currentColor" stroke-width="1.8"/>
           <path d="M20 12v16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M20 17.5c0-3 2-4.6 4.6-4.6 0 3-2 4.6-4.6 4.6Z" fill="#1E4636"/>
-          <path d="M20 23c0 3-2 4.6-4.6 4.6 0-3 2-4.6 4.6-4.6Z" fill="#1E4636"/>
+          <path d="M20 17.5c0-3 2-4.6 4.6-4.6 0 3-2 4.6-4.6 4.6Z" fill="currentColor"/>
+          <path d="M20 23c0 3-2 4.6-4.6 4.6 0-3 2-4.6 4.6-4.6Z" fill="currentColor"/>
         </svg>
-        <span class="logo__word">ФИАПИТ</span>
+        <span class="logo__word">Фиапит</span>
       </a>
 
       <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#home">Главная</a>
         <a href="#catalog">Каталог</a>
         <a href="#about">О бренде</a>
-        <a href="#process">Производство</a>
+        <a href="#composition">Состав</a>
         <a href="#faq">Вопросы</a>
         <a href="#buy">Как заказать</a>
       </nav>
 
       <div class="header__actions">
-        <button class="btn btn--leaf-solid btn--sm" type="button" data-order-open>Заказать</button>
+        <button class="btn btn--leaf-solid btn--sm" type="button" data-order-open aria-label="Связаться с нами"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c5.5 0 9.5 3.4 9.5 8.3s-4 8.3-9.5 8.3a11 11 0 0 1-3.5-.55L3 21l1.5-5A7.6 7.6 0 0 1 2.5 11.3C2.5 6.4 6.5 3 12 3Z"/><path d="M8 10h8m-8 3.4h5"/></svg></button>
+        <button class="search-open" aria-label="Поиск по каталогу" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5 5"/></svg></button>
         <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню">
           <span></span>
         </button>
@@ -56,565 +58,305 @@
   <main id="main">
 
     <!-- ================= Первый экран ================= -->
-    <section class="hero">
-      <div class="hero__card">
-        <div class="hero__media" aria-hidden="true">
-          <img src="assets/img/hero-bee.jpg"
-               srcset="assets/img/hero-bee-1200.jpg 1100w, assets/img/hero-bee.jpg 2200w"
-               sizes="(max-width: 900px) 100vw, 1400px"
-               alt="" width="2200" height="1467" fetchpriority="high">
-        </div>
-
-        <div class="container hero__grid">
-          <div class="hero__content">
-            <p class="hero__eyebrow">Новая линейка · Медовые эликсиры</p>
-            <h1>Натуральные средства<br> из природных продуктов</h1>
-            <p class="hero__lead">
-              Свечи, мази, масла, пчелопродукты и медовые эликсиры на масле какао, воске и травах.
-              Небольшие партии, своя мастерская, честный состав.
-            </p>
-            <p class="hero__rating">
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path d="M10 2.4l2.34 4.9 5.26.72-3.86 3.62.96 5.16L10 14.2l-4.7 2.6.96-5.16L2.4 8.02l5.26-.72L10 2.4Z" fill="currentColor"/>
-              </svg>
-              <span><b>4,9</b> из 5. 3 481 отзыв покупателей.</span>
-            </p>
-            <div class="hero__actions">
-              <a class="btn btn--paper" href="#catalog">Смотреть каталог</a>
-              <a class="hero__link" href="#buy">
-                Как заказать
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M4 10h11M11 5.2 15.8 10 11 14.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <aside class="hero-card" data-hero-product="elixir-vostochny" aria-label="Новинка каталога"></aside>
+    <section class="meadow" id="home" aria-label="Мастерская Фиапит">
+  <picture class="herbs">
+    <source media="(max-width: 720px)" srcset="assets/img/fiapit-herbs-mobile.webp" width="1086" height="1448">
+    <img class="meadow-photo" src="assets/img/fiapit-herbs.webp" width="1726" height="911" alt="" fetchpriority="high">
+  </picture>
+  <div class="container meadow-inner">
+    <div class="meadow-copy">
+      <h1>Натуральные<br>средства <strong>из трав,<br>мёда и прополиса</strong></h1>
+      <div class="meadow-actions">
+        <a href="#catalog">Смотреть каталог</a>
+        <p>Свечи, мази и эликсиры делаем вручную небольшими партиями.</p>
       </div>
-    </section>
-
-    <!-- ================= Коротко о продукте ================= -->
-    <section class="facts" aria-label="Коротко о продукте">
-      <div class="container facts__inner">
-        <div class="facts__item">Своя мастерская</div>
-        <div class="facts__item">Масло какао, мёд, воск и травы</div>
-        <div class="facts__item">Документы на товар</div>
-        <div class="facts__item">Доставка по России</div>
-      </div>
-    </section>
-
-    <!-- ================= Каталог ================= -->
-    <section class="section catalog" id="catalog">
+    </div>
+    <div class="nectars" role="group" aria-label="Подобрать по составу">
+      <a class="nectar resin" href="#composition" data-find="Прополис"><span>Прополис</span><small>В составе свечей, мази и эликсира</small></a>
+      <a class="nectar wax" href="#composition" data-find="Воск"><span>Воск</span><small>Основа мази с прополисом и календулой</small></a>
+      <a class="nectar gold" href="#composition" data-find="Мёд"><span>Мёд</span><small>Цветочный мёд с пасеки</small></a>
+    </div>
+  </div>
+</section>
+<section class="section catalog" id="catalog">
       <div class="container">
         <div class="catalog__head">
           <h2>Каталог</h2>
-          <span class="catalog__count" id="catalogCount">7 товаров</span>
+          <span class="catalog__count" aria-live="polite" id="catalogCount">6 товаров</span>
         </div>
 
-        <div class="cats" aria-label="Категории товаров">
-          <a class="cat-tile" href="#catalog" data-cat-jump="svechi">
-            <span class="cat-tile__media">
-              <img src="assets/img/products/men-box.jpg" alt="" width="800" height="500" loading="lazy">
-            </span>
-            <span class="cat-tile__body">
-              <span class="cat-tile__name">Свечи ректальные</span>
-              <span class="cat-tile__meta">
-                2 товара
-                <span class="cat-tile__arrow" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </span>
-            </span>
-          </a>
-
-          <a class="cat-tile" href="#catalog" data-cat-jump="mazi">
-            <span class="cat-tile__media cat-tile__media--svg">
-              <img src="assets/img/jar.svg" alt="" width="400" height="300" loading="lazy">
-            </span>
-            <span class="cat-tile__body">
-              <span class="cat-tile__name">Мази и бальзамы</span>
-              <span class="cat-tile__meta">
-                1 товар
-                <span class="cat-tile__arrow" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </span>
-            </span>
-          </a>
-
-          <a class="cat-tile" href="#catalog" data-cat-jump="masla">
-            <span class="cat-tile__media cat-tile__media--svg">
-              <img src="assets/img/oil.svg" alt="" width="400" height="300" loading="lazy">
-            </span>
-            <span class="cat-tile__body">
-              <span class="cat-tile__name">Масла</span>
-              <span class="cat-tile__meta">
-                1 товар
-                <span class="cat-tile__arrow" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </span>
-            </span>
-          </a>
-
-          <a class="cat-tile" href="#catalog" data-cat-jump="pchely">
-            <span class="cat-tile__media cat-tile__media--svg">
-              <img src="assets/img/honey.svg" alt="" width="400" height="300" loading="lazy">
-            </span>
-            <span class="cat-tile__body">
-              <span class="cat-tile__name">Пчелопродукты</span>
-              <span class="cat-tile__meta">
-                1 товар
-                <span class="cat-tile__arrow" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </span>
-            </span>
-          </a>
-
-          <a class="cat-tile" href="#catalog" data-cat-jump="elixirs">
-            <span class="cat-tile__media cat-tile__media--svg">
-              <img src="assets/img/products/elixir-vostochny.svg" alt="" width="800" height="600" loading="lazy">
-            </span>
-            <span class="cat-tile__body">
-              <span class="cat-tile__name">Эликсиры</span>
-              <span class="cat-tile__meta">
-                1 товар
-                <span class="cat-tile__arrow" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </span>
-            </span>
-          </a>
-
-          <a class="cat-tile" href="#catalog" data-cat-jump="nabory">
-            <span class="cat-tile__media cat-tile__media--svg">
-              <img src="assets/img/set.svg" alt="" width="400" height="300" loading="lazy">
-            </span>
-            <span class="cat-tile__body">
-              <span class="cat-tile__name">Наборы</span>
-              <span class="cat-tile__meta">
-                1 товар
-                <span class="cat-tile__arrow" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </span>
-            </span>
-          </a>
         </div>
-      </div>
-
-      <div class="filters-wrap">
+<div class="filters-wrap">
         <div class="container">
           <div class="filters" id="filters" role="group" aria-label="Фильтр по категориям"></div>
         </div>
       </div>
 
       <div class="container">
-        <div class="catalog-grid" id="catalogGrid"></div>
+        <div class="catalog-grid" id="catalogGrid"><article class="card" data-category="mazi"><a class="card__media card__media--photo" href="maz-propilis.html" tabindex="-1" aria-hidden="true"><span class="badge ">Новинка</span><img src="assets/img/products/study-0.webp" alt="" width="800" height="600" loading="lazy"></a><button type="button" class="peek" aria-haspopup="dialog" aria-label="Состав — Мазь «Прополис и календула»" data-peek="maz-propilis"></button><div class="card__body"><span class="card__cat">Мази и бальзамы · 50 мл</span><h3 class="card__title"><a href="maz-propilis.html">Мазь «Прополис и календула»</a></h3><div class="card__foot"><span class="card__price">от 590 ₽</span><button class="btn btn--leaf-solid btn--sm card__order" type="button" data-order-open="" data-order-product="Мазь «Прополис и календула»" aria-label="Заказать: Мазь «Прополис и календула»">Заказать</button></div></div></article><article class="card" data-category="pchely"><a class="card__media card__media--photo" href="med-raznotravye.html" tabindex="-1" aria-hidden="true"><img src="assets/img/products/study-2.webp" alt="" width="800" height="600" loading="lazy"></a><button type="button" class="peek" aria-haspopup="dialog" aria-label="Состав — Мёд «Разнотравье»" data-peek="med-raznotravye"></button><div class="card__body"><span class="card__cat">Пчелопродукты · 250 г</span><h3 class="card__title"><a href="med-raznotravye.html">Мёд «Разнотравье»</a></h3><div class="card__foot"><span class="card__price">от 550 ₽</span><button class="btn btn--leaf-solid btn--sm card__order" type="button" data-order-open="" data-order-product="Мёд «Разнотравье»" aria-label="Заказать: Мёд «Разнотравье»">Заказать</button></div></div></article><article class="card" data-category="elixirs"><a class="card__media card__media--photo" href="elixir-vostochny.html" tabindex="-1" aria-hidden="true"><span class="badge ">Новинка</span><img src="assets/img/products/elixir.webp" alt="" width="800" height="600" loading="lazy"></a><button type="button" class="peek" aria-haspopup="dialog" aria-label="Состав — Восточный эликсир" data-peek="elixir-vostochny"></button><div class="card__body"><span class="card__cat">Эликсиры · 200 мл / 220 г</span><h3 class="card__title"><a href="elixir-vostochny.html">Восточный эликсир</a></h3><div class="card__foot"><span class="card__price">990 ₽</span><button class="btn btn--leaf-solid btn--sm card__order" type="button" data-order-open="" data-order-product="Восточный эликсир" aria-label="Заказать: Восточный эликсир">Заказать</button></div></div></article><article class="card" data-category="nabory"><a class="card__media card__media--photo" href="nabor-apteka.html" tabindex="-1" aria-hidden="true"><img src="assets/img/products/study-3.webp" alt="" width="800" height="600" loading="lazy"></a><button type="button" class="peek" aria-haspopup="dialog" aria-label="Состав — Набор «Домашняя аптека»" data-peek="nabor-apteka"></button><div class="card__body"><span class="card__cat">Наборы · 1 набор</span><h3 class="card__title"><a href="nabor-apteka.html">Набор «Домашняя аптека»</a></h3><div class="card__foot"><span class="card__price">от 1&nbsp;590 ₽</span><button class="btn btn--leaf-solid btn--sm card__order" type="button" data-order-open="" data-order-product="Набор «Домашняя аптека»" aria-label="Заказать: Набор «Домашняя аптека»">Заказать</button></div></div></article><article class="card" data-category="svechi"><a class="card__media card__media--photo" href="svechi-prostatit.html" tabindex="-1" aria-hidden="true"><img src="assets/img/products/men-wide.jpg" alt="" width="800" height="600" loading="lazy"></a><button type="button" class="peek" aria-haspopup="dialog" aria-label="Состав — Свечи ректальные «Фиапит» для мужчин" data-peek="svechi-prostatit"></button><div class="card__body"><span class="card__cat">Свечи ректальные · 10 суппозиториев · 1,5 мл</span><h3 class="card__title"><a href="svechi-prostatit.html">Свечи ректальные «Фиапит» для мужчин</a></h3><div class="card__foot"><span class="card__price">от 595 ₽</span><button class="btn btn--leaf-solid btn--sm card__order" type="button" data-order-open="" data-order-product="Свечи ректальные «Фиапит» для мужчин" aria-label="Заказать: Свечи ректальные «Фиапит» для мужчин">Заказать</button></div></div></article><article class="card" data-category="svechi"><a class="card__media card__media--photo" href="svechi-gemorroy.html" tabindex="-1" aria-hidden="true"><img src="assets/img/products/gem-pack.jpg" alt="" width="800" height="600" loading="lazy"></a><button type="button" class="peek" aria-haspopup="dialog" aria-label="Состав — Свечи ректальные «Фиапит» от геморроя и трещин" data-peek="svechi-gemorroy"></button><div class="card__body"><span class="card__cat">Свечи ректальные · 10 суппозиториев · 1,5 мл</span><h3 class="card__title"><a href="svechi-gemorroy.html">Свечи ректальные «Фиапит» от геморроя и трещин</a></h3><div class="card__foot"><span class="card__price">от 558 ₽</span><button class="btn btn--leaf-solid btn--sm card__order" type="button" data-order-open="" data-order-product="Свечи ректальные «Фиапит» от геморроя и трещин" aria-label="Заказать: Свечи ректальные «Фиапит» от геморроя и трещин">Заказать</button></div></div></article></div>
+<noscript><p>Для заказа напишите нам через <a href="#buy">раздел контактов</a>.</p></noscript>
         <p class="catalog-note">
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.3"/>
             <path d="M10 9v5M10 6.4v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
-          Цены указаны за упаковку. Стоимость доставки рассчитаем при подтверждении заказа.
+          Изображения упаковок, кроме фотографий свечей, — визуализации. Цены указаны за упаковку. Стоимость доставки рассчитаем при подтверждении заказа.
         </p>
       </div>
     </section>
 
     <!-- ================= О бренде ================= -->
-    <section class="section about" id="about">
-      <div class="container about__grid">
-        <div class="about__media">
-          <img src="assets/img/products/gem-pack.jpg" alt="Упаковка свечей «Фиапит» и блистеры на льняной салфетке" width="748" height="535" loading="lazy">
+    <section class="field-story" id="about" aria-labelledby="story-title">
+      <div class="field-landscape">
+        <img src="assets/img/fiapit-field.webp" alt="" loading="lazy" decoding="async">
+        <a class="nectar chamomile" href="#composition" data-find="Ромашка" aria-label="Показать товары с ромашкой"><span>Ромашка ↗</span></a>
+        <a class="nectar calendula" href="#composition" data-find="Календула" aria-label="Показать товары с календулой"><span>Календула ↗</span></a>
+      </div>
+      <div class="container">
+        <div class="field-copy">
+          <h2 id="story-title">Почему<br><strong>«Фиапит»?</strong></h2>
+          <p>«Фито» — растения, «апи» — пчёлы. В наших рецептурах травы и растительные масла сочетаются с мёдом, воском и прополисом.</p>
+          <p>Сырьё закупаем у проверенных поставщиков. Мази, свечи и эликсиры делаем сами небольшими партиями.</p>
+          <a href="https://t.me/fiapit" target="_blank" rel="noopener">Запросить документы в Telegram ↗</a>
         </div>
-        <div class="about__text">
-          <h2>Фиапит — это фито и апи</h2>
-          <p class="lead">
-            Фито — травы. Апи — пчёлы. Отсюда название и принцип: растительные масла,
-            пчелиный воск, прополис и экстракты трав.
-          </p>
-          <p>
-            Плавим основу на водяной бане, вводим экстракты при низкой температуре,
-            разливаем и подписываем каждую упаковку.
-          </p>
-          <p>
-            Продукты зарегистрированы. Документы показываем по запросу — напишите в Telegram.
-          </p>
-          <div class="about__facts">
-            <div class="about__fact">
-              <b>Своя мастерская</b>
-              <span>варим небольшими партиями</span>
-            </div>
-            <div class="about__fact">
-              <b>Натуральная основа</b>
-              <span>какао, воск, травы</span>
-            </div>
-            <div class="about__fact">
-              <b>Документы</b>
-              <span>показываем по запросу</span>
-            </div>
+      </div>
+    </section>
+    <dialog id="quick" aria-labelledby="quickTitle"><div>
+      <button aria-label="Закрыть состав">×</button>
+      <img alt="" width="90" height="90">
+      <h2 id="quickTitle"></h2>
+      <b>Состав</b><p></p>
+      <a>Подробнее о товаре ↗</a>
+    </div></dialog>
+
+    <section id="process" aria-labelledby="making-title">
+      <div class="container making">
+        <h2 id="making-title">Как мы работаем</h2>
+        <div class="making-art">
+          <img src="assets/img/making-1.webp" alt="" loading="lazy" decoding="async" class="chosen">
+          <img src="assets/img/making-2.webp" alt="" loading="lazy" decoding="async">
+          <img src="assets/img/making-3.webp" alt="" loading="lazy" decoding="async">
+          <img src="assets/img/making-4.webp" alt="" loading="lazy" decoding="async">
+          <div class="making-nav">
+            <span aria-hidden="true">01 / 04</span>
+            <button type="button" aria-label="Предыдущий этап">←</button>
+            <button type="button" aria-label="Следующий этап">→</button>
+          </div>
+        </div>
+        <div class="making-list">
+          <div class="making-row">
+            <h3><button type="button" aria-controls="phase-1"><span>01</span>Отбор сырья</button></h3>
+            <div id="phase-1"><p>Травы, масла, мёд, пчелиный воск и прополис закупаем у проверенных поставщиков.</p></div>
+          </div>
+          <div class="making-row">
+            <h3><button type="button" aria-controls="phase-2"><span>02</span>Приготовление</button></h3>
+            <div id="phase-2"><p>Настаиваем травы на растительных маслах. Основы для мазей и свечей готовим на водяной бане при низкой температуре.</p></div>
+          </div>
+          <div class="making-row">
+            <h3><button type="button" aria-controls="phase-3"><span>03</span>Ручная фасовка</button></h3>
+            <div id="phase-3"><p>Вручную разливаем готовые смеси по банкам, флаконам и формам. Каждой партии присваиваем номер.</p></div>
+          </div>
+          <div class="making-row">
+            <h3><button type="button" aria-controls="phase-4"><span>04</span>Контроль качества</button></h3>
+            <div id="phase-4"><p>Проверяем вес, состав и срок годности. Наклеиваем этикетку и вкладываем инструкцию.</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= Производство ================= -->
-    <section class="process" id="process">
-      <div class="container">
-        <div class="process__head">
-          <h2>Как это сделано</h2>
-          <p>Четыре шага — от сырья до подписанной упаковки. Без конвейера и больших партий.</p>
-        </div>
-
-        <div class="process__grid">
-          <div class="step">
-            <span class="step__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <ellipse cx="12" cy="12" rx="6.2" ry="4.1" transform="rotate(-42 12 12)" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M8.9 15.1c1.9-2.5 4.3-4.9 6.8-6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                <path d="M18.4 5.1c1.1 0 1.9.8 1.9 1.9-1.1 0-1.9-.8-1.9-1.9Z" class="step__icon-accent"/>
-              </svg>
-            </span>
-            <div class="step__meta">
-              <span class="step__num">01</span>
-              <h3>Сырьё</h3>
-            </div>
-            <p>Травы, масла, мёд и пчелопродукты — у проверенных поставщиков и с пасеки.</p>
+    <section id="composition" aria-labelledby="formula-title">
+      <div class="container formula">
+        <h2 id="formula-title">Что в составе?</h2>
+        <p>Выберите ингредиент для подбора товаров.</p>
+        <div class="formula-options">
+          <div role="group" aria-label="Пчелопродукты">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2l7 4v8l-7 4-7-4V6zM9 14l-7 4v8l7 4 7-4v-8l7-4 7 4v8l-7 4-7-4"/><path d="M13 8l3-1.6"/></svg>
+            <button type="button" data-stem="мёд" data-title="С мёдом" aria-pressed="false">Мёд</button>
+            <button type="button" data-stem="пчелиный воск" data-title="С воском" aria-pressed="false">Воск</button>
+            <button type="button" data-stem="прополис" data-title="С прополисом" aria-pressed="false">Прополис</button>
           </div>
-          <div class="step">
-            <span class="step__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M4.8 10.4h14.4v3.1a5.5 5.5 0 0 1-5.5 5.5h-3.4a5.5 5.5 0 0 1-5.5-5.5v-3.1Z" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M3.2 10.4h17.6M8.4 7.4c0-1.2 1-1.5 1-2.7M12 7.4c0-1.2 1-1.5 1-2.7M15.6 7.4c0-1.2 1-1.5 1-2.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                <circle cx="12" cy="14.2" r="1.3" class="step__icon-accent"/>
-              </svg>
-            </span>
-            <div class="step__meta">
-              <span class="step__num">02</span>
-              <h3>Приготовление</h3>
-            </div>
-            <p>Настаиваем травы на маслах, готовим основы на водяной бане при низкой температуре.</p>
+          <div role="group" aria-label="Цветы и плоды">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="#ffe328"/><path transform="rotate(0 16 16)" d="M14 12C8-1 24-1 18 12"/><path transform="rotate(45 16 16)" d="M14 12C8-1 24-1 18 12"/><path transform="rotate(90 16 16)" d="M14 12C8-1 24-1 18 12"/><path transform="rotate(135 16 16)" d="M14 12C8-1 24-1 18 12"/><path transform="rotate(180 16 16)" d="M14 12C8-1 24-1 18 12"/><path transform="rotate(225 16 16)" d="M14 12C8-1 24-1 18 12"/><path transform="rotate(270 16 16)" d="M14 12C8-1 24-1 18 12"/><path transform="rotate(315 16 16)" d="M14 12C8-1 24-1 18 12"/></svg>
+            <button type="button" data-stem="календул" data-title="С календулой" aria-pressed="true">Календула</button>
+            <button type="button" data-stem="ромашк" data-title="С ромашкой" aria-pressed="false">Ромашка</button>
+            <button type="button" data-stem="облепих" data-title="С облепихой" aria-pressed="false">Облепиха</button>
           </div>
-          <div class="step">
-            <span class="step__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M8 8.6h8v9.1a2.4 2.4 0 0 1-2.4 2.4h-3.2A2.4 2.4 0 0 1 8 17.7V8.6Z" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M8 8.6V6.7h8v1.9M6.8 4.5h10.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                <path d="M12 10.8c.9 1.1 1.7 1.9 1.7 2.8a1.7 1.7 0 0 1-3.4 0c0-.9.8-1.7 1.7-2.8Z" class="step__icon-accent"/>
-              </svg>
-            </span>
-            <div class="step__meta">
-              <span class="step__num">03</span>
-              <h3>Ручная фасовка</h3>
-            </div>
-            <p>Разливаем по банкам, флаконам и формам вручную, каждую партию помечаем номером.</p>
+          <div role="group" aria-label="Семена и масла">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2C14 8 6 14 6 20a10 10 0 1 0 20 0C26 14 18 8 16 2ZM10 20q0 5 5 6"/></svg>
+            <button type="button" data-stem="какао" data-title="С маслом какао" aria-pressed="false">Масло какао</button>
+            <button type="button" data-stem="амарант" data-title="С амарантом" aria-pressed="false">Амарант</button>
+            <button type="button" data-stem="нигелл" data-title="С чёрным тмином" aria-pressed="false">Чёрный тмин</button>
           </div>
-          <div class="step">
-            <span class="step__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <rect x="6" y="4.6" width="12" height="15.9" rx="2.4" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M9.2 4.6v-.8h5.6v.8M9.2 9h5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                <path d="M9.2 13.3l1.9 1.9 3.7-3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <div class="step__meta">
-              <span class="step__num">04</span>
-              <h3>Контроль</h3>
-            </div>
-            <p>Проверяем вес, срок и состав, клеим этикетку и укладываем инструкцию.</p>
+          <div role="group" aria-label="Корни и смолы">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 29L26 5M17 15Q15 6 23 2l3 3q-1 8-9 10ZM12 20Q11 10 3 8q-2 10 9 12ZM12 20Q23 15 29 22q-9 6-17-2Z"/></svg>
+            <button type="button" data-stem="живиц" data-title="С кедровой живицей" aria-pressed="false">Кедровая живица</button>
+            <button type="button" data-stem="кыст хинди" data-title="С кыстом хинди" aria-pressed="false">Кыст хинди</button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ================= Состав ================= -->
-    <section class="section" id="composition">
-      <div class="container">
-        <h2 class="comp__title">Честный состав</h2>
-
-        <div class="comp__grid">
-          <div class="comp__inside">
-            <div class="comp__head">
-              <span class="comp__count" aria-hidden="true">3</span>
-              <div>
-                <span class="comp__label">природные основы</span>
-                <h3>Что внутри</h3>
-              </div>
-            </div>
-
-            <div class="comp__groups">
-              <div class="comp__group">
-                <span class="comp__group-name">Травы</span>
-                <ul class="comp__chips">
-                  <li>Календула</li>
-                  <li>Ромашка</li>
-                  <li>Кыст хинди</li>
-                </ul>
-              </div>
-              <div class="comp__group">
-                <span class="comp__group-name">Масла</span>
-                <ul class="comp__chips">
-                  <li>Какао</li>
-                  <li>Облепиха</li>
-                  <li>Чёрный тмин</li>
-                  <li>Амарант</li>
-                </ul>
-              </div>
-              <div class="comp__group">
-                <span class="comp__group-name">Пчёлы и смолы</span>
-                <ul class="comp__chips">
-                  <li>Воск</li>
-                  <li>Прополис</li>
-                  <li>Мёд</li>
-                  <li>Кедровая живица</li>
-                </ul>
-              </div>
-            </div>
-
-            <p class="comp__note">В каждом продукте — своё сочетание. Полный состав и срок годности указаны на упаковке.</p>
-          </div>
-          <div class="comp__no">
-            <div class="comp__head comp__head--no">
-              <span class="comp__label">ничего лишнего</span>
-              <h3>Чего не кладём</h3>
-            </div>
-            <ul class="comp__no-list">
-              <li><span aria-hidden="true">×</span>Парабены</li>
-              <li><span aria-hidden="true">×</span>Минеральные масла</li>
-              <li><span aria-hidden="true">×</span>Синтетические ароматизаторы</li>
-              <li><span aria-hidden="true">×</span>Красители</li>
-              <li><span aria-hidden="true">×</span>Антибиотики</li>
-            </ul>
+        <div class="formula-output" aria-live="polite" aria-atomic="true">
+          <h3>С календулой</h3>
+          <div class="formula-results">
+            <a href="maz-propilis.html#ingredients">Мазь «Прополис и календула»</a>
+            <a href="svechi-gemorroy.html#ingredients">Свечи ректальные «Фиапит» от геморроя и трещин</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ================= Отзывы ================= -->
-    <section class="reviews" id="reviews">
+    <section class="voices" id="reviews" aria-labelledby="voices-title" aria-roledescription="Карусель">
       <div class="container">
-        <h2>Отзывы</h2>
-
-        <div class="reviews__grid">
-          <div class="reviews__score">
-            <span class="reviews__value">4,9</span>
-            <div class="reviews__stars" aria-hidden="true">
-              <svg viewBox="0 0 20 20"><path d="M10 2.4l2.34 4.9 5.26.72-3.86 3.62.96 5.16L10 14.2l-4.7 2.6.96-5.16L2.4 8.02l5.26-.72L10 2.4Z" fill="currentColor"/></svg>
-              <svg viewBox="0 0 20 20"><path d="M10 2.4l2.34 4.9 5.26.72-3.86 3.62.96 5.16L10 14.2l-4.7 2.6.96-5.16L2.4 8.02l5.26-.72L10 2.4Z" fill="currentColor"/></svg>
-              <svg viewBox="0 0 20 20"><path d="M10 2.4l2.34 4.9 5.26.72-3.86 3.62.96 5.16L10 14.2l-4.7 2.6.96-5.16L2.4 8.02l5.26-.72L10 2.4Z" fill="currentColor"/></svg>
-              <svg viewBox="0 0 20 20"><path d="M10 2.4l2.34 4.9 5.26.72-3.86 3.62.96 5.16L10 14.2l-4.7 2.6.96-5.16L2.4 8.02l5.26-.72L10 2.4Z" fill="currentColor"/></svg>
-              <svg viewBox="0 0 20 20"><path d="M10 2.4l2.34 4.9 5.26.72-3.86 3.62.96 5.16L10 14.2l-4.7 2.6.96-5.16L2.4 8.02l5.26-.72L10 2.4Z" fill="currentColor"/></svg>
-            </div>
-            <span class="reviews__meta">3 481 отзыв</span>
+        <div class="voices-head">
+          <h2 id="voices-title">Отзывы покупателей</h2>
+          <div class="voices-controls" hidden>
+            <span aria-live="polite" aria-atomic="true"></span>
+            <button type="button" aria-label="Предыдущий отзыв" aria-controls="quotes">←</button>
+            <button type="button" aria-label="Следующий отзыв" aria-controls="quotes">→</button>
           </div>
-
-          <figure class="review">
-            <span class="review__mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M9.4 6.4c-2.5 1.2-4 3.4-4 6.1 0 2.6 1.5 4.4 3.6 4.4 1.7 0 3-1.2 3-2.9 0-1.6-1.1-2.7-2.6-2.7-.3 0-.6 0-.8.1.3-1.4 1.4-2.7 2.9-3.5L9.4 6.4Zm7.4 0c-2.5 1.2-4 3.4-4 6.1 0 2.6 1.5 4.4 3.6 4.4 1.7 0 3-1.2 3-2.9 0-1.6-1.1-2.7-2.6-2.7-.3 0-.6 0-.8.1.3-1.4 1.4-2.7 2.9-3.5l-2.1-1.5Z" fill="currentColor"/></svg>
-            </span>
-            <blockquote>Приятный запах. Пахнет медом и прополисом. Общее впечатление хорошее.</blockquote>
-            <figcaption>
-              <span class="review__avatar" aria-hidden="true">А</span>
-              <span>Андрей А., сентябрь 2026</span>
-            </figcaption>
-          </figure>
-          <figure class="review">
-            <span class="review__mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M9.4 6.4c-2.5 1.2-4 3.4-4 6.1 0 2.6 1.5 4.4 3.6 4.4 1.7 0 3-1.2 3-2.9 0-1.6-1.1-2.7-2.6-2.7-.3 0-.6 0-.8.1.3-1.4 1.4-2.7 2.9-3.5L9.4 6.4Zm7.4 0c-2.5 1.2-4 3.4-4 6.1 0 2.6 1.5 4.4 3.6 4.4 1.7 0 3-1.2 3-2.9 0-1.6-1.1-2.7-2.6-2.7-.3 0-.6 0-.8.1.3-1.4 1.4-2.7 2.9-3.5l-2.1-1.5Z" fill="currentColor"/></svg>
-            </span>
-            <blockquote>Свечи хорошие, не ломаются, упаковка снимается нормально. Храню в холодильнике.</blockquote>
-            <figcaption>
-              <span class="review__avatar" aria-hidden="true">Е</span>
-              <span>Евгений М., январь 2026</span>
-            </figcaption>
-          </figure>
-          <figure class="review">
-            <span class="review__mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M9.4 6.4c-2.5 1.2-4 3.4-4 6.1 0 2.6 1.5 4.4 3.6 4.4 1.7 0 3-1.2 3-2.9 0-1.6-1.1-2.7-2.6-2.7-.3 0-.6 0-.8.1.3-1.4 1.4-2.7 2.9-3.5L9.4 6.4Zm7.4 0c-2.5 1.2-4 3.4-4 6.1 0 2.6 1.5 4.4 3.6 4.4 1.7 0 3-1.2 3-2.9 0-1.6-1.1-2.7-2.6-2.7-.3 0-.6 0-.8.1.3-1.4 1.4-2.7 2.9-3.5l-2.1-1.5Z" fill="currentColor"/></svg>
-            </span>
-            <blockquote>Покупала для мужа уже несколько раз — ему нравится.</blockquote>
-            <figcaption>
-              <span class="review__avatar" aria-hidden="true">Л</span>
-              <span>Лариса С., февраль 2026</span>
-            </figcaption>
-          </figure>
+        </div>
+        <div class="voices-window" tabindex="0" role="group" aria-label="Отзывы. Листайте стрелками влево и вправо">
+          <div id="quotes">
+            <figure class="voice">
+              <svg aria-hidden="true" viewBox="0 0 56 40"><path fill="currentColor" d="M1 38V25C1 12 9 4 24 1v9c-7 2-10 5-11 10h11v18zm30 0V25C31 12 39 4 54 1v9c-7 2-10 5-11 10h11v18z"/></svg>
+              <blockquote>Приятный запах. Пахнет медом и прополисом. Общее впечатление хорошее.</blockquote>
+              <figcaption><strong>Андрей А.</strong><span>сентябрь 2026</span></figcaption>
+            </figure>
+            <figure class="voice">
+              <svg aria-hidden="true" viewBox="0 0 56 40"><path fill="currentColor" d="M1 38V25C1 12 9 4 24 1v9c-7 2-10 5-11 10h11v18zm30 0V25C31 12 39 4 54 1v9c-7 2-10 5-11 10h11v18z"/></svg>
+              <blockquote>Свечи хорошие, не ломаются, упаковка снимается нормально. Храню в холодильнике.</blockquote>
+              <figcaption><strong>Евгений М.</strong><span>январь 2026</span></figcaption>
+            </figure>
+            <figure class="voice">
+              <svg aria-hidden="true" viewBox="0 0 56 40"><path fill="currentColor" d="M1 38V25C1 12 9 4 24 1v9c-7 2-10 5-11 10h11v18zm30 0V25C31 12 39 4 54 1v9c-7 2-10 5-11 10h11v18z"/></svg>
+              <blockquote>Покупала для мужа уже несколько раз — ему нравится.</blockquote>
+              <figcaption><strong>Лариса С.</strong><span>февраль 2026</span></figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ================= FAQ ================= -->
-    <section class="section" id="faq">
+    <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container faq__grid">
-        <aside class="faq__aside">
-          <h2>Вопросы</h2>
-          <p>Заказ, доставка, хранение и документы.</p>
-          <a href="https://t.me/fiapit" target="_blank" rel="noopener">Написать в Telegram</a>
-        </aside>
-
+        <div class="faq__aside">
+          <h2 id="faq-title">Вопросы<br>и ответы</h2>
+          <svg class="faq-flower" aria-hidden="true" viewBox="0 0 270 124" fill="none" stroke="#382d1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+            <path d="M6 115Q70 110 112 49M60 99Q74 69 44 59Q42 83 60 99L50 71M77 88Q103 65 130 90Q102 102 77 88L112 87"/>
+            <g transform="translate(116 44) rotate(23) scale(1 .85)" fill="#fffdf8">
+              <path transform="rotate(0)" d="M-5-9Q-14-34 0-38Q12-36 5-9Z"/>
+              <path transform="rotate(30)" d="M-5-9Q-14-37 0-41Q12-36 5-9Z"/>
+              <path transform="rotate(60)" d="M-5-9Q-14-40 0-44Q12-36 5-9Z"/>
+              <path transform="rotate(90)" d="M-5-9Q-14-34 0-38Q12-36 5-9Z"/>
+              <path transform="rotate(120)" d="M-5-9Q-14-37 0-41Q12-36 5-9Z"/>
+              <path transform="rotate(150)" d="M-5-9Q-14-40 0-44Q12-36 5-9Z"/>
+              <path transform="rotate(180)" d="M-5-9Q-14-34 0-38Q12-36 5-9Z"/>
+              <path transform="rotate(210)" d="M-5-9Q-14-37 0-41Q12-36 5-9Z"/>
+              <path transform="rotate(240)" d="M-5-9Q-14-40 0-44Q12-36 5-9Z"/>
+              <path transform="rotate(270)" d="M-5-9Q-14-34 0-38Q12-36 5-9Z"/>
+              <path transform="rotate(300)" d="M-5-9Q-14-37 0-41Q12-36 5-9Z"/>
+              <path transform="rotate(330)" d="M-5-9Q-14-40 0-44Q12-36 5-9Z"/>
+              <circle r="13" fill="#ffe328"/><path d="M-6 2h.4M-2-5h.4M5-3h.4M3 5h.4"/>
+            </g>
+            <path stroke-dasharray="3 6" d="M265 96C202 123 168 75 188 63C207 50 215 96 186 88Q164 82 164 57"/>
+            <g transform="translate(181 40) rotate(-23)">
+              <path d="M0-5C-20-26 8-29 4-6C18-27 31-4 9-2Z"/>
+              <ellipse rx="15" ry="9" fill="#ffe328"/>
+              <path d="M-5-8Q-11 0-5 8M4-8Q-1 0 4 8" stroke-width="4"/>
+              <path d="M-14-4l-6-5M-15 0l-7-1M15 0l4 1"/>
+            </g>
+          </svg>
+          <div class="faq-contact">
+            <p>Остались вопросы?</p>
+            <a href="https://t.me/fiapit" target="_blank" rel="noopener">Написать в Telegram <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
         <div class="faq">
-          <details>
-            <summary>Как заказать?</summary>
-            <p>Выберите товар в каталоге и нажмите «Заказать» — откроется выбор канала: Telegram, WhatsApp или почта. Напишите нам, и менеджер подтвердит наличие, стоимость доставки и способ оплаты.</p>
+          <details open>
+            <summary>Как оформить заказ?<span aria-hidden="true"></span></summary>
+            <p>Выберите товар в <a href="#catalog">каталоге</a>, нажмите «Заказать» и напишите нам в Telegram или по почте. Мы подтвердим наличие товара, стоимость доставки и способ оплаты.</p>
           </details>
           <details>
-            <summary>Есть ли доставка?</summary>
-            <p>Да, по всей России: СДЭК или Почта России. Срок и стоимость зависят от региона — скажем при подтверждении заказа.</p>
+            <summary>Куда и как доставляете?<span aria-hidden="true"></span></summary>
+            <p>Отправляем заказы по России через СДЭК и Почту России. Напишите нам свой город, и мы уточним срок и стоимость доставки.</p>
           </details>
           <details>
-            <summary>Можно ли оплатить на сайте?</summary>
-            <p>Оплата проходит после подтверждения заказа — переводом или другим удобным способом. Так вы платите только за согласованный заказ, без предоплаты за неподтверждённые позиции.</p>
+            <summary>Можно ли оплатить на сайте?<span aria-hidden="true"></span></summary>
+            <p>Нет. Способ оплаты согласуем с вами в переписке. Оплатить заказ можно после подтверждения наличия и стоимости доставки.</p>
           </details>
           <details>
-            <summary>Это лекарство?</summary>
-            <p>Продукты зарегистрированы, документы показываем по запросу. Применяйте строго по инструкции; при сомнениях проконсультируйтесь с врачом.</p>
+            <summary>Где посмотреть документы на товар?<span aria-hidden="true"></span></summary>
+            <p>Напишите нам в <a href="https://t.me/fiapit" target="_blank" rel="noopener">Telegram</a> или <a href="mailto:hello@fiapit.ru">по почте</a> и укажите название товара. Запросить документы можно до оформления заказа.</p>
           </details>
           <details>
-            <summary>Есть ли противопоказания?</summary>
-            <p>Да. Индивидуальная непереносимость компонентов и аллергия на продукты пчеловодства. Полный список — в инструкции и в карточке товара.</p>
+            <summary>Это лекарственные средства?<span aria-hidden="true"></span></summary>
+            <p>Категория зависит от товара. Например, мёд — пищевой продукт, а «Восточный эликсир» — БАД. Перед применением ознакомьтесь с инструкцией. Если сомневаетесь, подходит ли вам средство, обсудите это с врачом.</p>
           </details>
           <details>
-            <summary>Как хранить свечи?</summary>
-            <p>В сухом, защищённом от света месте при температуре не выше +25 °C. Перед применением свечу охлаждают — так она легче вводится.</p>
+            <summary>Есть ли противопоказания?<span aria-hidden="true"></span></summary>
+            <p>Да. В их числе индивидуальная непереносимость компонентов и аллергия на продукты пчеловодства. Проверьте состав и противопоказания в карточке конкретного товара и в инструкции.</p>
+          </details>
+          <details>
+            <summary>Как хранить свечи?<span aria-hidden="true"></span></summary>
+            <p>Храните свечи в сухом, защищённом от света месте при температуре не выше +25 °C. Берегите от детей.</p>
           </details>
         </div>
       </div>
     </section>
 
     <!-- ================= Заказ ================= -->
-    <section class="section order" id="buy">
-      <div class="container order__grid">
-        <div class="order__text">
-          <h2>Как заказать</h2>
-          <p class="lead">
-            Без корзины и оплаты на сайте. Напишите нам в удобный мессенджер —
-            подтвердим наличие, стоимость доставки и способ оплаты.
-          </p>
-          <ul class="order__facts">
-            <li>Доставка — СДЭК или Почта России</li>
-            <li>Оплата — после подтверждения заказа</li>
-            <li>Упаковка — непрозрачная, снаружи не видно содержимого</li>
-            <li>Поможем выбрать и ответим на вопросы</li>
-          </ul>
+  </main>
+
+  <div class="panorama">
+    <picture>
+      <source media="(min-width:1100px)" srcset="assets/img/fiapit-sunset.webp">
+      <img class="sunset-photo" src="assets/img/fiapit-panorama.webp" alt="" loading="lazy" decoding="async">
+    </picture>
+    <section id="buy" class="sunset" aria-labelledby="buy-title">
+      <div class="container">
+        <h2 id="buy-title">Как заказать?</h2>
+        <p>Напишите, что хотите заказать и в какой город отправить посылку. Мы проверим наличие и рассчитаем стоимость доставки.</p>
+        <div class="sunset-actions">
+          <a href="https://t.me/fiapit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M21.7 3.4c.8-.3 1.4.2 1.2 1.3L19.6 20c-.2 1.1-.9 1.3-1.8.8l-5.3-4-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.8-8.8c.4-.4-.1-.6-.6-.3L6.4 13 1.2 11.4c-1.1-.4-1.1-1.1.3-1.6Z"/></svg>Заказать в Telegram</a>
+          <a href="mailto:hello@fiapit.ru">Написать на почту <span aria-hidden="true">↗</span></a>
         </div>
-
-        <div class="order__panel">
-          <h3>Выберите удобный канал</h3>
-          <p>Напишите нам — менеджер поможет с выбором и оформлением.</p>
-
-          <ul class="order-channels">
-            <li>
-              <a class="order-channel order-channel--primary" href="https://t.me/fiapit" target="_blank" rel="noopener">
-                <span class="order-channel__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <path d="M21.9 4.3 18.7 19.5c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.6 13.3 2 11.9c-1-.3-1-1 .2-1.5l18.4-7.1c.9-.3 1.6.2 1.3 1Z" fill="currentColor"/>
-                  </svg>
-                </span>
-                <span class="order-channel__body">
-                  <span class="order-channel__name">Telegram</span>
-                  <span class="order-channel__note">Ответим быстрее всего</span>
-                </span>
-                <span class="order-channel__arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
-              <a class="order-channel" href="https://wa.me/79000000000" target="_blank" rel="noopener">
-                <span class="order-channel__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.1Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.3 0-.4.1-.5l.4-.4c.1-.2.2-.3.3-.4.1-.2 0-.3 0-.4 0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.8 2.7 4.2 3.7.6.3 1.1.4 1.4.5.6.2 1.1.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3Z" fill="currentColor"/>
-                  </svg>
-                </span>
-                <span class="order-channel__body">
-                  <span class="order-channel__name">WhatsApp</span>
-                  <span class="order-channel__note">Если так удобнее</span>
-                </span>
-                <span class="order-channel__arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
-              <a class="order-channel" href="mailto:hello@fiapit.ru">
-                <span class="order-channel__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/>
-                    <path d="m3.8 6.8 8.2 6 8.2-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-                <span class="order-channel__body">
-                  <span class="order-channel__name">Почта</span>
-                  <span class="order-channel__note">hello@fiapit.ru</span>
-                </span>
-                <span class="order-channel__arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-          </ul>
-
-          <p class="order__panel-note">Отвечаем в рабочее время. Регистрации и онлайн-оплаты нет.</p>
-        </div>
+        <ul class="sunset-facts">
+          <li><svg viewBox="0 0 32 32"><path d="M4 23H2V7h18v16H10m10-11h5l5 6v5h-2m-6 0h-2m4-10v5h6"/><circle cx="7" cy="24" r="3"/><circle cx="25" cy="24" r="3"/></svg><span>Доставка по России<br> через СДЭК или почту</span></li>
+          <li><svg viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="4"/><path d="M2 12h28M8 19l3 3 6-6"/></svg><span>Оплата после<br> подтверждения заказа</span></li>
+          <li><svg viewBox="0 0 32 32"><path d="M16 2 29 9v14l-13 7-13-7V9Zm0 28V16L3 9m13 7 13-7M10 5l13 7v5"/></svg><span>Непрозрачная<br> упаковка</span></li>
+        </ul>
       </div>
     </section>
 
-  </main>
-
-  <footer class="site-footer">
+  <footer class="endpage">
     <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <a class="logo" href="index.html" aria-label="Фиапит — на главную">
-            <svg class="logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <path d="M20 2.8 35.2 11.4v17.2L20 37.2 4.8 28.6V11.4L20 2.8Z" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M20 12v16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M20 17.5c0-3 2-4.6 4.6-4.6 0 3-2 4.6-4.6 4.6Z" fill="currentColor"/>
-              <path d="M20 23c0 3-2 4.6-4.6 4.6 0-3 2-4.6 4.6-4.6Z" fill="currentColor"/>
-            </svg>
-            <span class="logo__word">ФИАПИТ</span>
-          </a>
-          <p class="footer__status"><span class="footer__dot" aria-hidden="true"></span>На связи в рабочее время</p>
-          <a class="footer__link" href="https://t.me/fiapit" target="_blank" rel="noopener">Написать в Telegram</a>
-        </div>
-
-        <div class="footer__col">
-          <h4>Каталог</h4>
-          <ul>
-            <li><a href="#catalog" data-cat-jump="all">Все товары</a></li>
-            <li><a href="#catalog" data-cat-jump="svechi">Свечи ректальные</a></li>
-            <li><a href="#catalog" data-cat-jump="mazi">Мази и бальзамы</a></li>
-            <li><a href="#catalog" data-cat-jump="elixirs">Эликсиры</a></li>
-            <li><a href="#catalog" data-cat-jump="nabory">Наборы</a></li>
-          </ul>
-        </div>
-
-        <div class="footer__col">
-          <h4>Помощь</h4>
-          <ul>
-            <li><a href="#faq">Вопросы и ответы</a></li>
-            <li><a href="#buy">Доставка и оплата</a></li>
-            <li><a href="privacy.html">Политика конфиденциальности</a></li>
-          </ul>
-        </div>
-
-        <div class="footer__col">
-          <h4>Контакты</h4>
-          <ul>
-            <li><a href="https://t.me/fiapit" target="_blank" rel="noopener">Telegram</a></li>
-            <li><a href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="mailto:hello@fiapit.ru">hello@fiapit.ru</a></li>
-            <li><a href="#buy">Как заказать</a></li>
-          </ul>
-        </div>
+      <div class="footline">
+        <a class="foot-sign" href="#home" aria-label="Фиапит — на главную">
+          <svg class="end-symbol" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 2.8 35.2 11.4v17.2L20 37.2 4.8 28.6V11.4L20 2.8Z" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M20 12v16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M20 17.5c0-3 2-4.6 4.6-4.6 0 3-2 4.6-4.6 4.6Z" fill="currentColor"/>
+          <path d="M20 23c0 3-2 4.6-4.6 4.6 0-3 2-4.6 4.6-4.6Z" fill="currentColor"/>
+        </svg>
+          Фиапит
+        </a>
+        <nav aria-label="Ссылки в подвале">
+          <a href="#catalog">Каталог</a>
+          <a href="#about">О бренде</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#buy">Контакты</a>
+        </nav>
+        <a class="end-top" href="#top" aria-label="Наверх">↑</a>
       </div>
-
-      <div class="footer__bottom">
-        <span>© <span data-year>2026</span> Фиапит. ИП, ИНН.</span>
-        <span class="disclaimer">
-          Информация на сайте не является публичной офертой. Перед применением ознакомьтесь
-          с инструкцией и проконсультируйтесь с врачом.
-        </span>
-        <span class="age">18+</span>
+      <div class="end-legal">
+        <span>© <span data-year>2026</span> Фиапит</span>
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <span title="Возраст аудитории сайта">18+</span>
       </div>
+      <p class="end-notice">Информация на сайте не является публичной офертой. Перед применением ознакомьтесь с инструкцией и проконсультируйтесь с врачом.</p>
     </div>
   </footer>
+  </div>
 
   <!-- ================= Выбор канала заказа ================= -->
   <div class="order-picker" id="orderPicker" aria-hidden="true">
@@ -630,6 +372,7 @@
     </div>
   </div>
 
+  <dialog id="search" aria-label="Поиск по каталогу"><div><button aria-label="Закрыть поиск">×</button><h2>Поиск</h2><input aria-label="Товар или ингредиент" type="search" placeholder="Товар или ингредиент" autofocus><ul></ul><p hidden>Совпадений нет. Попробуйте другое название или ингредиент.</p></div></dialog>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>
 </body>

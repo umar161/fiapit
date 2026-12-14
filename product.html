@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -11,15 +11,14 @@
   <meta property="og:type" content="product">
   <meta property="og:title" content="Товар — Фиапит">
   <meta property="og:description" content="Натуральная основа, ручная работа, документы.">
-  <meta property="og:image" content="https://fiapit.ru/assets/img/products/gem-pack.jpg">
-  <meta property="og:url" content="https://fiapit.ru/product.html">
+  <meta property="og:image" content="https://umar161.github.io/fiapit/assets/img/products/gem-pack.jpg">
+  <meta property="og:url" content="https://umar161.github.io/fiapit/product.html">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/atelier.css">
 </head>
-<body data-page="product">
+<body id="top" data-page="product">
 
   <a class="skip-link" href="#main">Перейти к содержимому</a>
 
@@ -29,22 +28,24 @@
         <svg class="logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <path d="M20 2.8 35.2 11.4v17.2L20 37.2 4.8 28.6V11.4L20 2.8Z" stroke="currentColor" stroke-width="1.8"/>
           <path d="M20 12v16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M20 17.5c0-3 2-4.6 4.6-4.6 0 3-2 4.6-4.6 4.6Z" fill="#1E4636"/>
-          <path d="M20 23c0 3-2 4.6-4.6 4.6 0-3 2-4.6 4.6-4.6Z" fill="#1E4636"/>
+          <path d="M20 17.5c0-3 2-4.6 4.6-4.6 0 3-2 4.6-4.6 4.6Z" fill="currentColor"/>
+          <path d="M20 23c0 3-2 4.6-4.6 4.6 0-3 2-4.6 4.6-4.6Z" fill="currentColor"/>
         </svg>
-        <span class="logo__word">ФИАПИТ</span>
+        <span class="logo__word">Фиапит</span>
       </a>
 
       <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="index.html#home">Главная</a>
         <a href="index.html#catalog">Каталог</a>
         <a href="index.html#about">О бренде</a>
-        <a href="index.html#process">Производство</a>
+        <a href="index.html#composition">Состав</a>
         <a href="index.html#faq">Вопросы</a>
         <a href="index.html#buy">Как заказать</a>
       </nav>
 
       <div class="header__actions">
-        <button class="btn btn--leaf-solid btn--sm" type="button" data-order-open>Заказать</button>
+        <button class="btn btn--leaf-solid btn--sm" type="button" data-order-open aria-label="Связаться с нами"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c5.5 0 9.5 3.4 9.5 8.3s-4 8.3-9.5 8.3a11 11 0 0 1-3.5-.55L3 21l1.5-5A7.6 7.6 0 0 1 2.5 11.3C2.5 6.4 6.5 3 12 3Z"/><path d="M8 10h8m-8 3.4h5"/></svg></button>
+        <button class="search-open" aria-label="Поиск по каталогу" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5 5"/></svg></button>
         <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню">
           <span></span>
         </button>
@@ -79,7 +80,7 @@
           </div>
           <h1 id="pName">Товар</h1>
           <p class="product__short" id="pShort"></p>
-          <div id="pRating"></div>
+          <div id="pRating"></div><small id="mock" hidden>На изображении — визуализация упаковки.</small><nav class="tabs" aria-label="О товаре"><a href="#ingredients">Состав</a><a href="#usage">Применение</a><a href="#limits">Противопоказания</a><a href="#pSpecs">Документы</a></nav>
 
           <div class="price-row">
             <div class="price" id="pPrice"></div>
@@ -153,7 +154,7 @@
     <section class="section related" id="related">
       <div class="container">
         <div class="related__head">
-          <h2>С этим часто смотрят</h2>
+          <h2>Другие товары</h2>
         </div>
         <div class="catalog-grid" id="relatedGrid"></div>
       </div>
@@ -161,66 +162,36 @@
 
   </main>
 
-  <footer class="site-footer">
+  <footer class="endpage">
     <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <a class="logo" href="index.html" aria-label="Фиапит — на главную">
-            <svg class="logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <path d="M20 2.8 35.2 11.4v17.2L20 37.2 4.8 28.6V11.4L20 2.8Z" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M20 12v16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M20 17.5c0-3 2-4.6 4.6-4.6 0 3-2 4.6-4.6 4.6Z" fill="currentColor"/>
-              <path d="M20 23c0 3-2 4.6-4.6 4.6 0-3 2-4.6 4.6-4.6Z" fill="currentColor"/>
-            </svg>
-            <span class="logo__word">ФИАПИТ</span>
-          </a>
-          <p class="footer__status"><span class="footer__dot" aria-hidden="true"></span>На связи в рабочее время</p>
-          <a class="footer__link" href="https://t.me/fiapit" target="_blank" rel="noopener">Написать в Telegram</a>
-        </div>
-
-        <div class="footer__col">
-          <h4>Каталог</h4>
-          <ul>
-            <li><a href="index.html#catalog">Все товары</a></li>
-            <li><a href="index.html#catalog">Свечи ректальные</a></li>
-            <li><a href="index.html#catalog">Мази и бальзамы</a></li>
-            <li><a href="index.html#catalog">Эликсиры</a></li>
-            <li><a href="index.html#catalog">Наборы</a></li>
-          </ul>
-        </div>
-
-        <div class="footer__col">
-          <h4>Помощь</h4>
-          <ul>
-            <li><a href="index.html#faq">Вопросы и ответы</a></li>
-            <li><a href="index.html#buy">Доставка и оплата</a></li>
-            <li><a href="privacy.html">Политика конфиденциальности</a></li>
-          </ul>
-        </div>
-
-        <div class="footer__col">
-          <h4>Контакты</h4>
-          <ul>
-            <li><a href="https://t.me/fiapit" target="_blank" rel="noopener">Telegram</a></li>
-            <li><a href="https://wa.me/79000000000" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="mailto:hello@fiapit.ru">hello@fiapit.ru</a></li>
-            <li><a href="index.html#buy">Как заказать</a></li>
-          </ul>
-        </div>
+      <div class="footline">
+        <a class="foot-sign" href="index.html#home" aria-label="Фиапит — на главную">
+          <svg class="end-symbol" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 2.8 35.2 11.4v17.2L20 37.2 4.8 28.6V11.4L20 2.8Z" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M20 12v16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M20 17.5c0-3 2-4.6 4.6-4.6 0 3-2 4.6-4.6 4.6Z" fill="currentColor"/>
+          <path d="M20 23c0 3-2 4.6-4.6 4.6 0-3 2-4.6 4.6-4.6Z" fill="currentColor"/>
+        </svg>
+          Фиапит
+        </a>
+        <nav aria-label="Ссылки в подвале">
+          <a href="index.html#catalog">Каталог</a>
+          <a href="index.html#about">О бренде</a>
+          <a href="index.html#faq">Вопросы</a>
+          <a href="index.html#buy">Контакты</a>
+        </nav>
+        <a class="end-top" href="#top" aria-label="Наверх">↑</a>
       </div>
-
-      <div class="footer__bottom">
-        <span>© <span data-year>2026</span> Фиапит. ИП, ИНН.</span>
-        <span class="disclaimer">
-          Информация на сайте не является публичной офертой. Перед применением ознакомьтесь
-          с инструкцией и проконсультируйтесь с врачом.
-        </span>
-        <span class="age">18+</span>
+      <div class="end-legal">
+        <span>© <span data-year>2026</span> Фиапит</span>
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <span title="Возраст аудитории сайта">18+</span>
       </div>
+      <p class="end-notice">Информация на сайте не является публичной офертой. Перед применением ознакомьтесь с инструкцией и проконсультируйтесь с врачом.</p>
     </div>
   </footer>
 
-  <div class="mobile-bar">
+  <div role="region" aria-label="Быстрый заказ" class="mobile-bar">
     <div>
       <span class="mobile-bar__price" id="mbPrice">—</span>
       <span class="mobile-bar__label" id="mbLabel">за упаковку</span>
@@ -242,6 +213,7 @@
     </div>
   </div>
 
+  <dialog id="search" aria-label="Поиск по каталогу"><div><button aria-label="Закрыть поиск">×</button><h2>Поиск</h2><input aria-label="Товар или ингредиент" type="search" placeholder="Товар или ингредиент" autofocus><ul></ul><p hidden>Совпадений нет. Попробуйте другое название или ингредиент.</p></div></dialog>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>
 </body>

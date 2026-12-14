@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fiapit.ru/sitemap.xml
+Sitemap: https://umar161.github.io/fiapit/sitemap.xml
