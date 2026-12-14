@@ -531,7 +531,8 @@ body[data-page=home] .site-header:not(.scrolled):not(:has(.is-open)){background:
 .voices-head,.voices-controls:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px}
 .voices-head{margin-bottom:clamp(28px,3.8vw,64px)}
 .voices-controls span{font-variant-numeric:tabular-nums;margin-right:15px;white-space:nowrap;letter-spacing:.025em}
-.voices-controls button{display:grid;place-items:center;width:50px;height:50px;border:1px solid #cfc7b8;border-radius:50%;background:none;color:var(--ink);font-size:24px}
+.voices-controls button{appearance:none;-webkit-appearance:none;padding:0;display:grid;place-items:center;width:50px;height:50px;border:1px solid #cfc7b8;border-radius:50%;background:none;color:var(--ink)}
+.voices-controls svg{display:block;pointer-events:none}
 .voices-controls button:last-child{background:var(--yellow);border-color:transparent}
 .voices-controls button:hover{color:white;background:var(--ink)}
 .voices-window{overflow:auto;scrollbar-width:thin}
