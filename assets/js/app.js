@@ -559,7 +559,16 @@
   const bar = document.querySelector('.mobile-bar');
   function onScroll(){
     header.classList.toggle('scrolled', scrollY > 24);
-    if(bar) bar.classList.toggle('needed', document.querySelector('#pOrder').getBoundingClientRect().bottom < header.offsetHeight && document.querySelector('#bbOrder').getBoundingClientRect().top > innerHeight);
+    if(bar){
+      const inView = selector => {
+        const button = document.querySelector(selector);
+        if (!button || !button.getClientRects().length) return false;
+        const rect = button.getBoundingClientRect();
+        return rect.top >= Math.max(0, header.getBoundingClientRect().bottom)
+          && rect.bottom <= innerHeight;
+      };
+      bar.classList.toggle('needed', !inView('#pOrder') && !inView('#bbOrder'));
+    }
   }
   onScroll();
   addEventListener('scroll',onScroll,{passive:true});
